@@ -1,0 +1,3663 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>2027 紫晶跨年盛典 · 致大王的第 88 天</title>
+  <meta name="description" content="极光、银河、紫蝴蝶烟花与满天星火，献给大王的 2026 → 2027 专属跨年夜空。" />
+  <meta property="og:title" content="2027 紫晶跨年盛典 · 致大王的第 88 天" />
+  <meta property="og:description" content="今晚的极光、银河与满天紫晶烟花，全部只为大王一人盛放 ✨" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#080316" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <style>
+/* ============================================================================
+   2026 → 2027 紫晶星夜跨年盛典 · 致大王的第 88 天
+   视觉语言：深邃星云紫 × 电光薰衣草 × 极光粉紫 × 香槟星金 × 液态紫晶玻璃
+   ============================================================================ */
+
+:root {
+  --bg-void: #060211;
+  --violet: #a855f7;
+  --violet-bright: #d8b4fe;
+  --orchid: #e879f9;
+  --rose-neon: #ff77c8;
+  --cyan-ice: #8be9fd;
+  --champagne: #ffe4b5;
+  --glass: rgba(18, 8, 40, 0.48);
+  --glass-strong: rgba(18, 7, 42, 0.84);
+  --border-glow: rgba(216, 180, 254, 0.34);
+  --font-serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-void);
+  color: #f8f2ff;
+  font-family: var(--font-sans);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+#skyCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* 轻微紫晶星雾暗角 */
+.cosmic-aura {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse at 50% 30%, transparent 45%, rgba(8, 2, 22, 0.56) 100%),
+    radial-gradient(circle at 18% 12%, rgba(168, 85, 247, 0.14), transparent 36%),
+    radial-gradient(circle at 84% 18%, rgba(232, 121, 249, 0.12), transparent 34%);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==================== 星语弹幕层 ==================== */
+.danmaku-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.danmaku-item {
+  position: absolute;
+  white-space: nowrap;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  letter-spacing: 0.08em;
+  color: #fff6ff;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.34), rgba(255, 119, 200, 0.26));
+  border: 1px solid rgba(232, 121, 249, 0.5);
+  box-shadow: 0 0 22px rgba(192, 132, 252, 0.42);
+  backdrop-filter: blur(8px);
+  animation: flyAcross 9.5s linear forwards;
+}
+
+@keyframes flyAcross {
+  0% { transform: translateX(102vw); opacity: 0; }
+  8% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateX(-115%); opacity: 0; }
+}
+
+/* ==================== 惊艳开场紫晶星环 ==================== */
+.opening-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 40%, rgba(44, 12, 88, 0.58) 0%, rgba(6, 2, 17, 0.9) 72%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.opening-screen.fade-out {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.opening-card {
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+  padding: 42px 28px 34px;
+  border-radius: 30px;
+  text-align: center;
+  overflow: hidden;
+  background: linear-gradient(155deg, rgba(35, 13, 74, 0.78), rgba(11, 5, 28, 0.9));
+  border: 1px solid rgba(216, 180, 254, 0.38);
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.7),
+    0 0 60px rgba(168, 85, 247, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.orb-glow {
+  position: absolute;
+  top: -70px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 280px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(232, 121, 249, 0.38), rgba(139, 92, 246, 0.08) 60%, transparent 75%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.opening-badge {
+  position: relative;
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--violet-bright);
+  padding: 6px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 180, 254, 0.35);
+  background: rgba(168, 85, 247, 0.16);
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.25);
+  margin-bottom: 24px;
+}
+
+.crystal-ring {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #a855f7, #ff77c8, #ffe4b5, #8be9fd, #a855f7);
+  padding: 2px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spinCW 8s linear infinite;
+  filter: drop-shadow(0 0 14px rgba(232, 121, 249, 0.65));
+}
+
+.ring-inner {
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  border: 1px dashed rgba(240, 171, 252, 0.55);
+  animation: spinCCW 16s linear infinite;
+}
+
+.ring-core {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 28%, rgba(232, 121, 249, 0.3), rgba(20, 7, 46, 0.92) 72%);
+  box-shadow: 0 0 36px rgba(192, 132, 252, 0.45), inset 0 0 18px rgba(255, 228, 181, 0.16);
+}
+
+@keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+.core-num {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(135deg, #ffffff 0%, #f5d0fe 42%, #ff8ad4 75%, #ffe4b5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.core-sub {
+  margin-top: 4px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: rgba(245, 208, 254, 0.78);
+}
+
+.opening-title {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  background: linear-gradient(90deg, #ffffff, #f5d0fe, #ffe4b5, #f5d0fe, #ffffff);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: textShimmer 5s linear infinite;
+  margin-bottom: 12px;
+}
+
+@keyframes textShimmer {
+  to { background-position: 200% center; }
+}
+
+.opening-subtitle {
+  font-size: 14px;
+  line-height: 1.8;
+  color: rgba(243, 232, 255, 0.8);
+  margin-bottom: 28px;
+}
+
+.aurora-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: linear-gradient(115deg, #8b5cf6 0%, #d946ef 48%, #f472b6 100%);
+  background-size: 180% auto;
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow:
+    0 12px 36px rgba(192, 38, 211, 0.45),
+    0 0 28px rgba(168, 85, 247, 0.55);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-position 0.4s ease;
+}
+
+.aurora-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  background-position: right center;
+  box-shadow: 0 16px 44px rgba(217, 70, 239, 0.62), 0 0 40px rgba(244, 114, 182, 0.55);
+}
+
+.aurora-btn:active {
+  transform: scale(0.97);
+}
+
+.aurora-btn.full-btn {
+  width: 100%;
+  padding: 12px 18px;
+  font-size: 13.5px;
+}
+
+.btn-shine {
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  transform: skewX(-22deg);
+  animation: sweep 3.2s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  0%, 60% { left: -80%; }
+  100% { left: 140%; }
+}
+
+.btn-star {
+  color: var(--champagne);
+}
+
+.opening-hint {
+  margin-top: 18px;
+  font-size: 11.5px;
+  color: rgba(216, 180, 254, 0.62);
+  letter-spacing: 0.05em;
+}
+
+/* ==================== 顶部炫光状态栏 ==================== */
+.top-bar {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: 16px;
+  right: 16px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.top-bar > * { pointer-events: auto; }
+
+.love-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--border-glow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #faf5ff;
+  font-size: 12.5px;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(107, 33, 168, 0.28);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.love-pill:hover {
+  transform: translateY(-1px);
+  border-color: rgba(244, 114, 182, 0.72);
+}
+
+.love-pill strong {
+  color: var(--champagne);
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  text-shadow: 0 0 12px rgba(255, 228, 181, 0.6);
+}
+
+.pulse-heart {
+  color: var(--rose-neon);
+  text-shadow: 0 0 12px var(--rose-neon);
+  animation: beat 1.7s ease-in-out infinite;
+}
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.32); }
+}
+
+.pill-sep { color: rgba(216, 180, 254, 0.35); }
+.pill-clock {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--violet-bright);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.glass-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--border-glow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #f3e8ff;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.glass-chip-btn:hover {
+  border-color: rgba(244, 114, 182, 0.75);
+  box-shadow: 0 0 18px rgba(192, 132, 252, 0.42);
+}
+
+.glass-chip-btn.highlight {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.32), rgba(244, 114, 182, 0.28));
+  border-color: rgba(240, 171, 252, 0.6);
+  color: #ffffff;
+}
+
+.glass-chip-btn.active {
+  background: rgba(192, 132, 252, 0.28);
+  border-color: rgba(245, 208, 254, 0.72);
+  color: var(--champagne);
+}
+
+/* ==================== 零点 / 风暴横幅 ==================== */
+.finale-banner {
+  position: fixed;
+  top: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 18;
+  text-align: center;
+  pointer-events: none;
+  padding: 10px 26px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(46, 16, 101, 0.68), rgba(112, 26, 117, 0.56));
+  border: 1px solid rgba(240, 171, 252, 0.55);
+  box-shadow: 0 0 36px rgba(192, 132, 252, 0.45);
+  backdrop-filter: blur(12px);
+  white-space: nowrap;
+}
+
+.finale-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  color: var(--champagne);
+}
+
+.finale-caption {
+  margin-top: 3px;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  letter-spacing: 0.12em;
+  color: #ffffff;
+}
+
+/* ==================== 中央全息紫晶倒计时（为上方 3D 紫水晶爱心留出绝美悬空舞台） ==================== */
+.hero-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 210px 16px 86px;
+  pointer-events: none;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.hero-stage.zen-hide {
+  opacity: 0;
+  transform: translateY(-14px) scale(0.96);
+}
+
+.hero-glass {
+  position: relative;
+  text-align: center;
+  max-width: 610px;
+  width: 100%;
+  padding: 24px 22px 20px;
+  border-radius: 28px;
+  background: linear-gradient(160deg, rgba(28, 10, 58, 0.36), rgba(10, 4, 26, 0.24));
+  border: 1px solid rgba(216, 180, 254, 0.22);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  pointer-events: auto;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  letter-spacing: 0.24em;
+  color: var(--violet-bright);
+  margin-bottom: 8px;
+}
+
+.spark-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--rose-neon);
+  box-shadow: 0 0 10px var(--rose-neon);
+}
+
+.hero-heading {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 17px;
+  letter-spacing: 0.22em;
+  color: rgba(250, 245, 255, 0.88);
+  margin-bottom: 14px;
+}
+
+.countdown-grid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.cd-box {
+  min-width: 86px;
+  padding: 12px 10px 9px;
+  border-radius: 18px;
+  background: linear-gradient(165deg, rgba(59, 17, 118, 0.45), rgba(15, 6, 36, 0.65));
+  border: 1px solid rgba(232, 121, 249, 0.36);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.38),
+    0 0 24px rgba(168, 85, 247, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.cd-num {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.02;
+  background: linear-gradient(180deg, #ffffff 0%, #f5d0fe 55%, #f472b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(232, 121, 249, 0.55));
+}
+
+.cd-lbl {
+  margin-top: 4px;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: rgba(233, 213, 255, 0.72);
+}
+
+.cd-colon {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  color: rgba(244, 114, 182, 0.65);
+  margin-top: -14px;
+  animation: pulseColon 1s steps(1) infinite;
+}
+
+@keyframes pulseColon {
+  50% { opacity: 0.35; }
+}
+
+.newyear-celebration { margin: 4px 0 12px; }
+
+.ny-year {
+  font-family: var(--font-serif);
+  font-size: 70px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  background: linear-gradient(135deg, #ffffff, #f5d0fe, #ff77c8, #ffe4b5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 28px rgba(232, 121, 249, 0.75));
+}
+
+.ny-sub {
+  margin-top: 6px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  letter-spacing: 0.22em;
+  color: #fff2ff;
+}
+
+.hero-whisper {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: rgba(243, 232, 255, 0.84);
+  margin-bottom: 16px;
+}
+
+.hero-whisper strong {
+  color: var(--champagne);
+  text-shadow: 0 0 10px rgba(255, 228, 181, 0.5);
+}
+
+.fx-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.fx-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(168, 85, 247, 0.12);
+  border: 1px solid rgba(216, 180, 254, 0.28);
+  color: rgba(250, 245, 255, 0.86);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.fx-pill:hover {
+  border-color: rgba(244, 114, 182, 0.75);
+  transform: translateY(-1px);
+  color: #ffffff;
+}
+
+.fx-pill.active {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.45), rgba(244, 114, 182, 0.42));
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(217, 70, 239, 0.45);
+}
+
+.tap-tip {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: rgba(216, 180, 254, 0.65);
+}
+
+/* ==================== 底部霓虹紫晶悬浮坞 ==================== */
+.bottom-dock {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(16, 6, 38, 0.76);
+  border: 1px solid rgba(216, 180, 254, 0.36);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 16px 46px rgba(0, 0, 0, 0.62), 0 0 30px rgba(168, 85, 247, 0.24);
+}
+
+.dock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: rgba(243, 232, 255, 0.78);
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.22s ease;
+}
+
+.dock-btn:hover { color: #ffffff; }
+
+.dock-btn.active {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.38), rgba(244, 114, 182, 0.34));
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(245, 208, 254, 0.55), 0 0 18px rgba(192, 132, 252, 0.35);
+}
+
+.dock-btn.storm-btn {
+  background: linear-gradient(135deg, rgba(217, 70, 239, 0.26), rgba(244, 114, 182, 0.26));
+  color: #fff6ff;
+  box-shadow: inset 0 0 0 1px rgba(244, 114, 182, 0.45);
+}
+
+.dock-btn.storm-btn:hover {
+  background: linear-gradient(135deg, #9333ea, #ec4899);
+  box-shadow: 0 0 24px rgba(236, 72, 153, 0.6);
+}
+
+/* ==================== 玻璃态弹层（星轨 / 孔明灯） ==================== */
+.glass-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 68px 16px 92px;
+  background: rgba(6, 2, 18, 0.52);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: fadeUp 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.panel-shell {
+  width: 100%;
+  max-width: 490px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 24px 22px 22px;
+  border-radius: 26px;
+  background: linear-gradient(160deg, rgba(32, 12, 68, 0.9), rgba(11, 5, 28, 0.94));
+  border: 1px solid rgba(216, 180, 254, 0.38);
+  box-shadow: 0 26px 76px rgba(0, 0, 0, 0.72), 0 0 42px rgba(168, 85, 247, 0.24);
+}
+
+.panel-shell.compact { max-width: 450px; }
+
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.panel-kicker {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: var(--rose-neon);
+  margin-bottom: 4px;
+}
+
+.panel-title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.06em;
+}
+
+.close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(216, 180, 254, 0.35);
+  background: rgba(255, 255, 255, 0.07);
+  color: #f3e8ff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.close-btn:hover { background: rgba(232, 121, 249, 0.25); }
+
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.stat-card {
+  text-align: center;
+  padding: 12px 8px;
+  border-radius: 16px;
+  background: rgba(168, 85, 247, 0.14);
+  border: 1px solid rgba(216, 180, 254, 0.26);
+}
+
+.stat-val {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--champagne);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-lbl {
+  margin-top: 3px;
+  font-size: 11px;
+  color: rgba(233, 213, 255, 0.72);
+}
+
+.timeline-list {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 18px;
+}
+
+.timeline-list::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(to bottom, #a855f7, #ff77c8, #ffe4b5);
+  opacity: 0.65;
+}
+
+.tl-item {
+  position: relative;
+  padding: 10px 14px;
+  margin-bottom: 9px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(216, 180, 254, 0.18);
+}
+
+.tl-item.today {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(244, 114, 182, 0.24));
+  border-color: rgba(245, 208, 254, 0.62);
+  box-shadow: 0 0 22px rgba(217, 70, 239, 0.28);
+}
+
+.tl-item.upcoming { border-style: dashed; opacity: 0.85; }
+
+.tl-item::before {
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: 15px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--violet-bright);
+  box-shadow: 0 0 12px var(--orchid);
+}
+
+.tl-item.today::before {
+  background: var(--champagne);
+  box-shadow: 0 0 16px var(--rose-neon);
+  transform: scale(1.25);
+}
+
+.tl-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 3px;
+}
+
+.tl-day {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--champagne);
+}
+
+.tl-date { font-size: 11px; color: rgba(233, 213, 255, 0.65); }
+.tl-title { font-family: var(--font-serif); font-size: 15px; color: #ffffff; }
+
+/* 孔明灯输入区 */
+.panel-desc {
+  font-size: 13px;
+  line-height: 1.75;
+  color: rgba(243, 232, 255, 0.82);
+  margin-bottom: 14px;
+}
+
+.wish-input-wrap {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.wish-input-wrap input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(216, 180, 254, 0.38);
+  background: rgba(8, 3, 22, 0.72);
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+  user-select: text;
+}
+
+.wish-input-wrap input:focus {
+  border-color: var(--orchid);
+  box-shadow: 0 0 0 3px rgba(232, 121, 249, 0.2);
+}
+
+.violet-cta-btn {
+  padding: 11px 20px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 6px 20px rgba(217, 70, 239, 0.4);
+}
+
+.preset-wishes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.wish-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(168, 85, 247, 0.16);
+  border: 1px solid rgba(216, 180, 254, 0.3);
+  color: #f5e6ff;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.wish-pill:hover {
+  border-color: var(--rose-neon);
+  background: rgba(232, 121, 249, 0.28);
+}
+
+.lantern-counter {
+  text-align: center;
+  font-size: 12px;
+  color: rgba(233, 213, 255, 0.7);
+}
+.lantern-counter strong { color: var(--champagne); }
+
+/* ==================== Toast ==================== */
+.toast {
+  position: fixed;
+  bottom: 82px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  z-index: 60;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(46, 16, 101, 0.92), rgba(112, 26, 117, 0.88));
+  border: 1px solid rgba(245, 208, 254, 0.5);
+  color: #ffffff;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  box-shadow: 0 8px 28px rgba(168, 85, 247, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==================== 手机端精细适配 ==================== */
+@media (max-width: 600px) {
+  .top-bar { left: 10px; right: 10px; }
+  .love-pill { padding: 7px 11px; font-size: 11.5px; }
+  .pill-clock, .pill-sep { display: none; }
+  .glass-chip-btn { height: 34px; padding: 0 10px; font-size: 11.5px; }
+  .hero-stage { padding: 176px 12px 76px; }
+  .hero-glass { padding: 16px 11px 14px; border-radius: 22px; }
+  .hero-heading { font-size: 14px; margin-bottom: 8px; }
+  .cd-box { min-width: 64px; padding: 8px 6px 6px; }
+  .cd-num { font-size: 34px; }
+  .ny-year { font-size: 48px; }
+  .fx-pill { padding: 5px 9px; font-size: 11px; }
+  .bottom-dock {
+    width: calc(100% - 16px);
+    max-width: 400px;
+    justify-content: space-between;
+    gap: 2px;
+    padding: 5px;
+  }
+  .dock-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 8px 2px;
+    font-size: 11px;
+    gap: 2px;
+  }
+  .opening-card { padding: 34px 20px 26px; }
+  .opening-badge { font-size: 10px; letter-spacing: 0.14em; padding: 5px 12px; white-space: nowrap; }
+  .opening-title { font-size: 25px; }
+  .aurora-btn { padding: 13px 20px; font-size: 13.5px; white-space: nowrap; }
+}
+
+</style>
+</head>
+<body>
+  <!-- 主交互全屏特效画布（极光 + 银河星海 + 流星 + 12种物理烟花 + 紫蝶 + 孔明灯 + 划屏星尘 + 梦幻城堡水波倒影） -->
+  <canvas id="skyCanvas" aria-label="2027紫色极光烟花跨年画布"></canvas>
+
+  <!-- 飘浮的星光浪漫弹幕层 -->
+  <div id="danmakuLayer" class="danmaku-layer" aria-hidden="true"></div>
+
+  <!-- 紫韵星雾暗角光晕 -->
+  <div class="cosmic-aura" aria-hidden="true"></div>
+
+  <!-- ===================== 惊艳开场：紫水晶星环启封页 ===================== -->
+  <section id="openingScreen" class="opening-screen" aria-label="紫晶星夜启封">
+    <div class="opening-card">
+      <div class="orb-glow" aria-hidden="true"></div>
+      <div class="opening-badge" id="openBadge">2026.10.05 — 12.31 · DAY 88 · ∞</div>
+
+      <div class="crystal-ring" aria-hidden="true">
+        <div class="ring-outer"></div>
+        <div class="ring-inner"></div>
+        <div class="ring-core">
+          <span class="core-num">88</span>
+          <span class="core-sub">DAYS &middot; ∞</span>
+        </div>
+      </div>
+
+      <h1 class="opening-title" id="openTitle">致我最喜欢的大王</h1>
+      <p class="opening-subtitle" id="openSubtitle">
+        今晚的极光、银河与满天紫晶烟花，全部只为大王一人盛放
+      </p>
+
+      <button id="openSealBtn" class="aurora-btn" type="button">
+        <span class="btn-shine" aria-hidden="true"></span>
+        <span class="btn-star">✦</span>
+        <span id="openBtnLabel">请大王启封 · 点亮 2027 夜空</span>
+        <span class="btn-star">✦</span>
+      </button>
+
+      <p class="opening-hint">建议调高音量 · 轻点放烟花 · 滑动屏幕挥洒紫色仙女棒星尘</p>
+    </div>
+  </section>
+
+  <!-- ===================== 顶部炫光水晶状态栏 ===================== -->
+  <header id="topBar" class="top-bar hidden">
+    <button class="love-pill" id="lovePill" type="button" title="查看第 88 天星轨">
+      <span class="pulse-heart">♥</span>
+      <span class="pill-text">和大王第 <strong id="loveDaysNum">88</strong> 天</span>
+      <span class="pill-sep">|</span>
+      <span class="pill-clock" id="loveLiveClock">00:00:00</span>
+    </button>
+
+    <div class="top-actions">
+      <button id="btnRehearse" class="glass-chip-btn highlight" type="button" title="立即预览零点10秒烟花写字盛典">
+        <span>✦</span>
+        <span class="chip-txt">零点大秀</span>
+      </button>
+      <button id="btnZen" class="glass-chip-btn" type="button" title="隐藏文字，满屏录屏纯赏烟花">
+        <span>◎</span>
+        <span class="chip-txt">纯赏</span>
+      </button>
+      <button id="btnSound" class="glass-chip-btn active" type="button" aria-label="声音开关">
+        <span id="soundIcon">♪</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== 零点10秒倒计时 / 烟花风暴氛围横幅 ===================== -->
+  <div id="finaleBanner" class="finale-banner hidden" aria-live="polite">
+    <div class="finale-eyebrow" id="finaleEyebrow">2026 → 2027 · DAY 88</div>
+    <div class="finale-caption" id="finaleCaption">与大王一起倒数迎接 2027</div>
+  </div>
+
+  <!-- ===================== 中央悬浮全息水晶倒计时 ===================== -->
+  <main id="heroStage" class="hero-stage hidden">
+    <div class="hero-glass" id="heroCard">
+      <div class="hero-kicker">
+        <span class="spark-dot"></span>
+        <span>2026 &rarr; 2027</span>
+        <span>&middot;</span>
+        <span id="heroPartnerTag">致大王</span>
+        <span class="spark-dot"></span>
+      </div>
+
+      <h2 class="hero-heading" id="heroHeading">距离 2027 年零点还有</h2>
+
+      <div class="countdown-grid" id="countdownGrid">
+        <div class="cd-box">
+          <div class="cd-num" id="cdHours">00</div>
+          <div class="cd-lbl">HRS</div>
+        </div>
+        <div class="cd-colon">:</div>
+        <div class="cd-box">
+          <div class="cd-num" id="cdMins">00</div>
+          <div class="cd-lbl">MIN</div>
+        </div>
+        <div class="cd-colon">:</div>
+        <div class="cd-box">
+          <div class="cd-num" id="cdSecs">00</div>
+          <div class="cd-lbl">SEC</div>
+        </div>
+      </div>
+
+      <div class="newyear-celebration hidden" id="newYearBanner">
+        <div class="ny-year">2027</div>
+        <div class="ny-sub">大王新年快乐 · 万事胜意</div>
+      </div>
+
+      <p class="hero-whisper" id="heroWhisper">
+        相恋第 <strong>88</strong> 天（∞∞） &middot; 距第 100 天还有 <strong>12</strong> 天
+      </p>
+
+      <!-- 一键触发的 8 大惊艳紫晶特效 -->
+      <div class="fx-pills" id="sparkPalette" role="group" aria-label="选择烟花特效">
+        <button class="fx-pill active" data-mode="auto" type="button">✦ 全景炫放</button>
+        <button class="fx-pill" data-mode="heart3d" type="button">💎 3D紫心脉冲</button>
+        <button class="fx-pill" data-mode="meteor" type="button">🌠 流星许愿雨</button>
+        <button class="fx-pill" data-mode="butterfly" type="button">🦋 紫蝶翩跹</button>
+        <button class="fx-pill" data-mode="galaxy" type="button">🌌 银河螺旋</button>
+        <button class="fx-pill" data-mode="saturn" type="button">🪐 土星光环</button>
+        <button class="fx-pill" data-mode="salvo" type="button">🎆 扇形排炮</button>
+        <button class="fx-pill" data-mode="word" type="button">✨ 烟花写字</button>
+      </div>
+
+      <div class="tap-tip">轻点放烟花 &middot; 点击上方 3D 紫水晶爱心触发脉冲 &middot; 划屏挥洒紫色星尘</div>
+    </div>
+  </main>
+
+  <!-- ===================== 弹层 1：88 天紫晶星轨（轻巧绚丽，无长文） ===================== -->
+  <section id="panelTimeline" class="glass-panel hidden" aria-label="88天星轨">
+    <div class="panel-shell">
+      <div class="panel-head">
+        <div>
+          <div class="panel-kicker">DAY 88 &middot; PURPLE CONSTELLATION</div>
+          <h3 class="panel-title">和大王的 88 天星轨</h3>
+        </div>
+        <button class="close-btn" data-close type="button" aria-label="关闭">&times;</button>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-card">
+          <div class="stat-val" id="statDays">88</div>
+          <div class="stat-lbl">相恋天数</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="statHours">2,112</div>
+          <div class="stat-lbl">心动小时</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">∞∞</div>
+          <div class="stat-lbl">88 无限浪漫</div>
+        </div>
+      </div>
+
+      <div class="timeline-list" id="timelineList"></div>
+
+      <button id="btnSkyQuote" class="aurora-btn full-btn" type="button">
+        <span>✨ 放一颗 88 天浪漫星语烟花上天 ✨</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================== 弹层 2：放飞紫金孔明灯 + 烟花写字 ===================== -->
+  <section id="panelLantern" class="glass-panel hidden" aria-label="放飞孔明灯许愿">
+    <div class="panel-shell compact">
+      <div class="panel-head">
+        <div>
+          <div class="panel-kicker">STARLIGHT LANTERN &amp; SKY CALLIGRAPHY</div>
+          <h3 class="panel-title">放飞 2027 紫金星愿灯</h3>
+        </div>
+        <button class="close-btn" data-close type="button" aria-label="关闭">&times;</button>
+      </div>
+
+      <p class="panel-desc">
+        写下大王的新年愿望，放飞瞬间升起 3 盏发光孔明灯，并用紫金粒子烟花写满夜空！
+      </p>
+
+      <div class="wish-input-wrap">
+        <input id="wishInput" type="text" maxlength="12" placeholder="输入愿望或名字（如：大王万岁）" autocomplete="off" />
+        <button id="btnReleaseLantern" class="violet-cta-btn" type="button">放飞</button>
+      </div>
+
+      <div class="preset-wishes" id="presetWishes"></div>
+      <div class="lantern-counter">今晚已为大王点亮 <strong id="lanternCount">0</strong> 盏星愿灯</div>
+    </div>
+  </section>
+
+  <!-- ===================== 底部霓虹紫晶悬浮特效坞（5大纯特效玩法） ===================== -->
+  <nav id="bottomDock" class="bottom-dock hidden" aria-label="跨年特效控制坞">
+    <button class="dock-btn active" data-tab="sky" type="button">
+      <span class="dock-ico">✦</span>
+      <span class="dock-txt">主景</span>
+    </button>
+    <button class="dock-btn storm-btn" data-tab="storm" type="button">
+      <span class="dock-ico">🎆</span>
+      <span class="dock-txt">烟花风暴</span>
+    </button>
+    <button class="dock-btn" data-tab="meteor" type="button">
+      <span class="dock-ico">🌠</span>
+      <span class="dock-txt">流星雨</span>
+    </button>
+    <button class="dock-btn" data-tab="lantern" type="button">
+      <span class="dock-ico">🏮</span>
+      <span class="dock-txt">许愿灯</span>
+    </button>
+    <button class="dock-btn" data-tab="timeline" type="button">
+      <span class="dock-ico">∞</span>
+      <span class="dock-txt">88天</span>
+    </button>
+  </nav>
+
+  <!-- 轻提示 Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+/**
+ * 2026 → 2027 紫晶星夜跨年盛典 · 致大王的第 88 天
+ * 网址参数也支持随时覆盖称呼：?to=大王
+ */
+window.NEW_YEAR_CONFIG = {
+  partnerName: "大王",
+  startDate: "2026-10-05T00:00:00+08:00",
+  targetNewYear: "2027-01-01T00:00:00+08:00",
+
+  opening: {
+    badge: "2026.10.05 — 12.31 · DAY 88 · ∞",
+    title: "致我最喜欢的大王",
+    subtitle: "今晚的极光、银河与满天紫晶烟花，全部只为大王一人盛放",
+    buttonText: "请大王启封 · 点亮 2027 夜空",
+  },
+
+  // 零点大秀与烟花写字轮播（2~5字粒子最炸裂清晰）
+  skyWordsSequence: ["2027", "大王万岁", "新年快乐", "第88天", "♥ 大王 ♥"],
+
+  // 88 天紫晶星轨（简短高颜值，无冗长文字）
+  milestones: [
+    { day: "DAY 01", date: "2026.10.05", title: "星轨交汇 · 初次心动", status: "lit" },
+    { day: "DAY 30", date: "2026.11.03", title: "满月时刻 · 偏爱升温", status: "lit" },
+    { day: "DAY 52", date: "2026.11.25", title: "冬夜微光 · 满眼是你", status: "lit" },
+    { day: "DAY 88", date: "2026.12.31 · 今晚", title: "88 = ∞∞ · 共赴 2027", status: "today" },
+    { day: "DAY 100", date: "2027.01.12 · 12天后", title: "百日纪念 · 浪漫待续", status: "upcoming" },
+  ],
+
+  // 紫晶许愿灯 / 夜空弹幕快捷短句
+  presetWishes: [
+    "大王万岁",
+    "2027 暴富暴美",
+    "一直在一起",
+    "岁岁欢喜",
+    "永远偏爱大王",
+    "第88天快乐",
+  ],
+
+  // 点击星轨弹射到天空的浪漫星语弹幕
+  skyQuotes: [
+    "大王 2027 新年快乐 ✦",
+    "在一起第 88 天 · 88 = ∞∞",
+    "满天紫晶烟花，不及大王眼底星光",
+    "再过 12 天，共赴第 100 天纪念日",
+    "愿 2027 所有好运都奔向大王",
+    "岁岁年年，万喜万般宜 ♥",
+  ],
+};
+
+/**
+ * 零依赖 Web Audio 跨年燃系梦幻电音交响 + 物理烟花 + 流星音效引擎
+ * - 124 BPM 史诗感旋律电音（Melodic Progressive / Euphoric Synth Anthem）
+ *   含弹性四拍底鼓、律动军鼓/镲片、热烈的副歌合成器弦乐和弦、闪烁主旋律与高能琶音
+ * - 逼真立体声物理烟花声（升空轻啸、低频闷爆、高空碎星噼啪）
+ * - 流星许愿雨高频竖琴滑音 & 3D 紫水晶脉冲共鸣音
+ */
+(function () {
+  class SoundEngine {
+    constructor() {
+      this.ctx = null;
+      this.master = null;
+      this.musicGain = null;
+      this.sfxGain = null;
+      this.enabled = true;
+      this.bgmTimer = null;
+      this.step = 0; // 16分音符步进，124 BPM => 每步 ~121ms
+      this.noiseBuffer = null;
+    }
+
+    init() {
+      if (this.ctx) {
+        if (this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+        return;
+      }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      this.ctx = new AC();
+
+      // 柔滑限幅器，防止高潮大烟花+燃曲叠加削波失真
+      const comp = this.ctx.createDynamicsCompressor();
+      comp.threshold.value = -10;
+      comp.knee.value = 18;
+      comp.ratio.value = 6;
+      comp.attack.value = 0.005;
+      comp.release.value = 0.12;
+      comp.connect(this.ctx.destination);
+
+      this.master = this.ctx.createGain();
+      this.master.gain.value = this.enabled ? 0.9 : 0;
+      this.master.connect(comp);
+
+      this.musicGain = this.ctx.createGain();
+      this.musicGain.gain.value = 0.42;
+      this.musicGain.connect(this.master);
+
+      this.sfxGain = this.ctx.createGain();
+      this.sfxGain.gain.value = 0.58;
+      this.sfxGain.connect(this.master);
+
+      const len = this.ctx.sampleRate * 2;
+      this.noiseBuffer = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+      const data = this.noiseBuffer.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    }
+
+    setEnabled(flag) {
+      this.enabled = !!flag;
+      if (this.master && this.ctx) {
+        const now = this.ctx.currentTime;
+        this.master.gain.cancelScheduledValues(now);
+        this.master.gain.setTargetAtTime(this.enabled ? 0.9 : 0, now, 0.06);
+      }
+    }
+
+    toggle() {
+      this.init();
+      this.setEnabled(!this.enabled);
+      return this.enabled;
+    }
+
+    // ---------- 燃系鼓组 ----------
+    _playKick(t, boost = 1) {
+      const osc = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(148, t);
+      osc.frequency.exponentialRampToValueAtTime(46, t + 0.095);
+      osc.frequency.exponentialRampToValueAtTime(36, t + 0.24);
+      g.gain.setValueAtTime(0.55 * boost, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.27);
+      osc.connect(g);
+      g.connect(this.musicGain);
+      osc.start(t);
+      osc.stop(t + 0.29);
+    }
+
+    _playClapSnare(t) {
+      if (!this.noiseBuffer) return;
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuffer;
+      const bp = this.ctx.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.frequency.value = 1450;
+      bp.Q.value = 1.2;
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(0.22, t + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+      src.connect(bp);
+      bp.connect(g);
+      g.connect(this.musicGain);
+      src.start(t, Math.random() * 0.5, 0.18);
+    }
+
+    _playHat(t, open = false) {
+      if (!this.noiseBuffer) return;
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuffer;
+      const hp = this.ctx.createBiquadFilter();
+      hp.type = "highpass";
+      hp.frequency.value = 7200;
+      const g = this.ctx.createGain();
+      const dur = open ? 0.13 : 0.045;
+      g.gain.setValueAtTime(open ? 0.11 : 0.065, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      src.connect(hp);
+      hp.connect(g);
+      g.connect(this.musicGain);
+      src.start(t, Math.random() * 0.8, dur + 0.02);
+    }
+
+    // ---------- 热烈电音贝斯 ----------
+    _playBass(freq, t, dur = 0.22) {
+      const osc = this.ctx.createOscillator();
+      const f = this.ctx.createBiquadFilter();
+      const g = this.ctx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(freq, t);
+      f.type = "lowpass";
+      f.frequency.setValueAtTime(620, t);
+      f.frequency.exponentialRampToValueAtTime(160, t + dur);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(0.22, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      osc.connect(f);
+      f.connect(g);
+      g.connect(this.musicGain);
+      osc.start(t);
+      osc.stop(t + dur + 0.03);
+    }
+
+    // ---------- 史诗感星光大合成器铺底和弦（带失谐双声部） ----------
+    _playSuperChord(freqs, t, dur = 0.85, vol = 0.07) {
+      const lp = this.ctx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.setValueAtTime(3400, t);
+      lp.frequency.exponentialRampToValueAtTime(1250, t + dur);
+
+      const env = this.ctx.createGain();
+      // 模拟电音侧链泵感（Sidechain pump）：节拍起音略晚 40ms 迅速推起
+      env.gain.setValueAtTime(0.001, t);
+      env.gain.linearRampToValueAtTime(vol, t + 0.065);
+      env.gain.setValueAtTime(vol * 0.88, t + dur * 0.65);
+      env.gain.exponentialRampToValueAtTime(0.001, t + dur);
+
+      lp.connect(env);
+      env.connect(this.musicGain);
+
+      freqs.forEach((hz) => {
+        [-5, 5].forEach((detune) => {
+          const osc = this.ctx.createOscillator();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(hz, t);
+          osc.detune.value = detune;
+          osc.connect(lp);
+          osc.start(t);
+          osc.stop(t + dur + 0.04);
+        });
+      });
+    }
+
+    // ---------- 清亮星辰主旋律 / 十六分琶音 ----------
+    _playLead(freq, t, dur = 0.32, vol = 0.14) {
+      const osc1 = this.ctx.createOscillator();
+      const osc2 = this.ctx.createOscillator();
+      const f = this.ctx.createBiquadFilter();
+      const g = this.ctx.createGain();
+      osc1.type = "triangle";
+      osc2.type = "sawtooth";
+      osc1.frequency.setValueAtTime(freq, t);
+      osc2.frequency.setValueAtTime(freq * 1.003, t);
+
+      const g2 = this.ctx.createGain();
+      g2.gain.value = 0.35;
+
+      f.type = "lowpass";
+      f.frequency.setValueAtTime(4200, t);
+      f.frequency.exponentialRampToValueAtTime(1400, t + dur);
+
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.014);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+
+      osc1.connect(f);
+      osc2.connect(g2);
+      g2.connect(f);
+      f.connect(g);
+      g.connect(this.musicGain);
+
+      osc1.start(t);
+      osc2.start(t);
+      osc1.stop(t + dur + 0.04);
+      osc2.stop(t + dur + 0.04);
+    }
+
+    // 启动 124 BPM 燃系跨年电音交响（F#m → D → A → E 史诗燃曲进行）
+    startBGM() {
+      this.init();
+      if (!this.ctx || this.bgmTimer) return;
+
+      const prog = [
+        { bass: 92.50, chord: [185.0, 220.0, 277.18, 369.99], arp: [369.99, 440.0, 554.37, 659.25, 739.99] }, // F#m7
+        { bass: 73.42, chord: [146.83, 220.0, 293.66, 369.99], arp: [293.66, 369.99, 440.0, 554.37, 739.99] }, // Dmaj7
+        { bass: 110.0, chord: [220.0, 277.18, 329.63, 440.0], arp: [440.0, 554.37, 659.25, 880.0, 659.25] },   // A
+        { bass: 82.41, chord: [164.81, 246.94, 329.63, 415.30], arp: [329.63, 415.30, 493.88, 659.25, 830.61] }, // E
+      ];
+
+      // 4 小节高燃主旋律（64 步，null 为延音/休止）
+      const melody = [
+        // Bar 1 (F#m)
+        739.99, null, 880.0, null, 1108.73, null, 987.77, null, 880.0, null, 739.99, null, 659.25, null, 739.99, null,
+        // Bar 2 (D)
+        587.33, null, 739.99, null, 880.0, null, 1108.73, null, 987.77, null, 880.0, null, 739.99, null, null, null,
+        // Bar 3 (A)
+        880.0, null, 1108.73, null, 1318.51, null, 1108.73, null, 987.77, null, 880.0, null, 659.25, null, 880.0, null,
+        // Bar 4 (E)
+        987.77, null, 830.61, null, 659.25, null, 830.61, null, 987.77, null, 1108.73, null, 1318.51, null, 1108.73, null,
+      ];
+
+      const stepMs = 121; // ~124 BPM 16th note
+      const tick = () => {
+        if (!this.ctx || !this.enabled) return;
+        const t = this.ctx.currentTime + 0.03;
+        const s = this.step % 64;
+        const bar = Math.floor(s / 16);
+        const sub = s % 16;
+        const phase = Math.floor(this.step / 64) % 2; // 0=燃起铺垫，1=满编狂欢副歌
+        const cur = prog[bar];
+
+        // 1. 四拍弹性电音底鼓（4-on-the-floor）
+        if (sub % 4 === 0) {
+          this._playKick(t, phase === 1 ? 1.12 : 0.95);
+        }
+
+        // 2. 第 2、4 拍军鼓/拍手
+        if (sub === 4 || sub === 12) {
+          this._playClapSnare(t);
+        }
+
+        // 3. 反拍开镲 + 16分碎镲律动
+        if (sub % 4 === 2) {
+          this._playHat(t, true);
+        } else if (phase === 1 && sub % 2 === 1) {
+          this._playHat(t, false);
+        }
+
+        // 4. 弹跳感电音贝斯线（反拍驱动）
+        if (sub % 4 === 2 || sub === 7 || sub === 15) {
+          this._playBass(cur.bass, t, 0.2);
+        }
+
+        // 5. 侧链合成器史诗大铺底和弦
+        if (sub % 4 === 0) {
+          this._playSuperChord(cur.chord, t, 0.45, phase === 1 ? 0.085 : 0.06);
+        }
+
+        // 6. 璀璨星光 16 分琶音
+        if (sub % 2 === 0) {
+          const arpNote = cur.arp[(sub / 2) % cur.arp.length];
+          this._playLead(arpNote, t, 0.19, 0.085);
+        }
+
+        // 7. 高燃昂扬跨年主旋律
+        const mNote = melody[s];
+        if (mNote) {
+          this._playLead(mNote, t, 0.36, phase === 1 ? 0.15 : 0.11);
+        }
+
+        this.step++;
+      };
+
+      tick();
+      this.bgmTimer = setInterval(tick, stepMs);
+    }
+
+    // 启封 / 孔明灯 / 3D紫心脉冲和弦
+    playChime(type = "open") {
+      this.init();
+      if (!this.ctx || !this.enabled) return;
+      const now = this.ctx.currentTime;
+      const notes =
+        type === "meteor"
+          ? [1760, 1479.98, 1318.51, 1108.73, 987.77, 880, 739.99]
+          : type === "open"
+          ? [554.37, 659.25, 880.0, 1108.73, 1318.51]
+          : [659.25, 880.0, 1108.73, 1318.51];
+      notes.forEach((f, idx) => {
+        this._playLead(f, now + idx * (type === "meteor" ? 0.06 : 0.075), 0.75, 0.16);
+      });
+    }
+
+    // 烟花升空轻啸
+    playLaunch(panX = 0) {
+      if (!this.ctx || !this.enabled || !this.noiseBuffer) return;
+      const now = this.ctx.currentTime;
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuffer;
+
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.Q.value = 3.0;
+      filter.frequency.setValueAtTime(560, now);
+      filter.frequency.exponentialRampToValueAtTime(1800, now + 0.38);
+
+      const gain = this.ctx.createGain();
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.075, now + 0.1);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+
+      src.connect(filter);
+      filter.connect(gain);
+      this._connectPan(gain, panX);
+      src.start(now, Math.random() * 0.5, 0.45);
+    }
+
+    // 烟花绽放立体声爆鸣 + 高空碎星噼啪
+    playBurst(intensity = 1, panX = 0, crackle = false) {
+      if (!this.ctx || !this.enabled || !this.noiseBuffer) return;
+      const now = this.ctx.currentTime;
+
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuffer;
+      const lp = this.ctx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.setValueAtTime(480 + intensity * 260, now);
+      lp.frequency.exponentialRampToValueAtTime(70, now + 0.62);
+
+      const gain = this.ctx.createGain();
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(Math.min(0.42, 0.22 * intensity), now + 0.014);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.68);
+
+      src.connect(lp);
+      lp.connect(gain);
+      this._connectPan(gain, panX);
+      src.start(now, Math.random() * 0.4, 0.72);
+
+      const sub = this.ctx.createOscillator();
+      const subG = this.ctx.createGain();
+      sub.type = "sine";
+      sub.frequency.setValueAtTime(98, now);
+      sub.frequency.exponentialRampToValueAtTime(36, now + 0.25);
+      subG.gain.setValueAtTime(0.18 * intensity, now);
+      subG.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      sub.connect(subG);
+      this._connectPan(subG, panX);
+      sub.start(now);
+      sub.stop(now + 0.3);
+
+      if (crackle) {
+        for (let i = 0; i < 4; i++) {
+          const delay = 0.2 + i * 0.08 + Math.random() * 0.05;
+          const cSrc = this.ctx.createBufferSource();
+          cSrc.buffer = this.noiseBuffer;
+          const hp = this.ctx.createBiquadFilter();
+          hp.type = "highpass";
+          hp.frequency.value = 2800;
+          const cG = this.ctx.createGain();
+          cG.gain.setValueAtTime(0.0001, now + delay);
+          cG.gain.linearRampToValueAtTime(0.055, now + delay + 0.008);
+          cG.gain.exponentialRampToValueAtTime(0.0005, now + delay + 0.08);
+          cSrc.connect(hp);
+          hp.connect(cG);
+          this._connectPan(cG, panX);
+          cSrc.start(now + delay, Math.random(), 0.09);
+        }
+      }
+    }
+
+    _connectPan(node, panX) {
+      if (typeof this.ctx.createStereoPanner === "function") {
+        const panner = this.ctx.createStereoPanner();
+        panner.pan.value = Math.max(-0.85, Math.min(0.85, panX));
+        node.connect(panner);
+        panner.connect(this.sfxGain);
+      } else {
+        node.connect(this.sfxGain);
+      }
+    }
+  }
+
+  window.SoundEngine = new SoundEngine();
+})();
+
+/**
+ * 2027 紫晶星夜跨年全特效引擎（极致紫色美学 + 12 种烟花 + 极光 + 银河 + 城堡水波倒影 + 划屏星尘）
+ */
+(function () {
+  // 梦幻紫系高饱和星光配色板
+  const PURPLE_PALETTES = [
+    { main: "#E879F9", sub: "#A855F7", accent: "#FFF0FF", rgb: [216, 110, 248] }, // 极光兰紫
+    { main: "#C084FC", sub: "#7C3AED", accent: "#FFE8C8", rgb: [168, 85, 247] },  // 紫晶星海
+    { main: "#FF77C8", sub: "#D946EF", accent: "#FFF4FA", rgb: [244, 114, 182] }, // 玫瑰霓虹粉紫
+    { main: "#D8B4FE", sub: "#8BE9FD", accent: "#FFFFFF", rgb: [185, 160, 255] }, // 冰蓝薰衣草
+    { main: "#FFE4B5", sub: "#C084FC", accent: "#FFFDF5", rgb: [243, 198, 160] }, // 香槟紫金
+    { main: "#F0ABFC", sub: "#818CF8", accent: "#E0F2FE", rgb: [192, 132, 252] }, // 银河靛紫
+  ];
+
+  const rand = (min, max) => Math.random() * (max - min) + min;
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+  class FireworksEngine {
+    constructor(canvas, sound) {
+      this.canvas = canvas;
+      this.ctx = canvas.getContext("2d", { alpha: false });
+      this.sound = sound;
+
+      // 离屏烟花拖尾光层
+      this.fxCanvas = document.createElement("canvas");
+      this.fxCtx = this.fxCanvas.getContext("2d");
+
+      // 离屏粒子写字采样层
+      this.textCanvas = document.createElement("canvas");
+      this.textCtx = this.textCanvas.getContext("2d");
+
+      this.w = 0;
+      this.h = 0;
+      this.dpr = 1;
+      this.horizonY = 0;
+
+      this.stars = [];
+      this.fireflies = [];
+      this.shootingStars = [];
+      this.cityLights = [];
+      this.rockets = [];
+      this.sparks = [];
+      this.shockwaves = [];
+      this.wordSparks = [];
+      this.lanterns = [];
+
+      // 3D 旋转紫水晶爱心系统（体积粒子晶核 + 棱面连线 + 双层星尘光环）
+      this.crystalHeart = {
+        points: [],
+        ringPoints: [],
+        angleY: 0,
+        spinBoost: 0,
+        pulse: 0,
+        cx: 0,
+        cy: 0,
+        scale: 1,
+      };
+      this._initCrystalHeart();
+
+      // 流星许愿雨状态
+      this.meteorShowerLeft = 0;
+      this.meteorSpawnCd = 0;
+
+      // 夜空瞬时照亮色（默认紫晶微光）
+      this.skyFlash = { r: 192, g: 132, b: 252, alpha: 0 };
+
+      // 开启前就有轻盈的背景紫晶烟花，开场就已经极其惊艳！
+      this.autoShow = true;
+      this.ambientOnly = true;
+      this.autoTimer = 0.4;
+      this.currentMode = "auto";
+      this.wordCursor = 0;
+      this.running = true;
+      this.lastTs = performance.now();
+
+      this.resize();
+      window.addEventListener("resize", () => this.resize());
+      requestAnimationFrame((ts) => this.loop(ts));
+    }
+
+    resize() {
+      this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+      this.w = window.innerWidth;
+      this.h = window.innerHeight;
+      this.horizonY = Math.floor(this.h * 0.81);
+
+      this.canvas.width = Math.floor(this.w * this.dpr);
+      this.canvas.height = Math.floor(this.h * this.dpr);
+      this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+
+      this.fxCanvas.width = Math.floor(this.w * this.dpr);
+      this.fxCanvas.height = Math.floor(this.h * this.dpr);
+      this.fxCtx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+
+      this._initBackdrop();
+    }
+
+    _initBackdrop() {
+      // 1. 繁密星空 + 十字星芒亮星
+      const starCount = Math.min(240, Math.floor((this.w * this.horizonY) / 3600));
+      this.stars = [];
+      for (let i = 0; i < starCount; i++) {
+        const isHero = Math.random() < 0.1;
+        this.stars.push({
+          x: Math.random() * this.w,
+          y: Math.random() * (this.horizonY * 0.94),
+          r: isHero ? rand(1.6, 2.5) : rand(0.45, 1.25),
+          hero: isHero,
+          baseA: rand(0.32, 0.95),
+          phase: rand(0, Math.PI * 2),
+          speed: rand(1.0, 3.0),
+          tint: pick(["#FFFFFF", "#F5D0FE", "#E9D5FF", "#FFE8C8", "#BAE6FD"]),
+        });
+      }
+
+      // 2. 漫天飘浮的紫金荧光萤火虫/星屑
+      const ffCount = Math.min(48, Math.floor(this.w / 24));
+      this.fireflies = [];
+      for (let i = 0; i < ffCount; i++) {
+        this.fireflies.push({
+          x: Math.random() * this.w,
+          y: Math.random() * this.h,
+          vx: rand(-10, 10),
+          vy: -rand(8, 22),
+          r: rand(1.0, 2.6),
+          phase: rand(0, Math.PI * 2),
+          color: pick(["#E879F9", "#C084FC", "#FFE4B5", "#FF77C8"]),
+        });
+      }
+
+      // 3. 梦幻湖岸远景霓虹紫金灯火
+      this.cityLights = [];
+      const count = Math.max(36, Math.floor(this.w / 18));
+      for (let i = 0; i < count; i++) {
+        this.cityLights.push({
+          x: rand(8, this.w - 8),
+          y: this.horizonY - rand(1, 7),
+          r: rand(0.8, 1.8),
+          a: rand(0.35, 0.85),
+          phase: rand(0, Math.PI * 2),
+          color: pick(["#F5D0FE", "#FFE4B5", "#FF8AD4", "#A78BFA"]),
+        });
+      }
+
+      // 4. 3D 旋转紫水晶爱心屏幕定位（稳居上方视觉中心，手机/电脑均绝美！）
+      this.crystalHeart.cx = this.w * 0.5;
+      this.crystalHeart.cy = Math.max(122, this.h * 0.21);
+      this.crystalHeart.scale = Math.min(this.w, this.h) < 520 ? 3.5 : 5.2;
+    }
+
+    // 构建真·3D 体积紫水晶爱心（多层曲面 + 晶面轮廓 + 双倾斜星尘环）
+    _initCrystalHeart() {
+      const pts = [];
+      // 7 层不同 Z 厚度心形截面形成饱满 3D 晶雕体积
+      const zLayers = [-1.0, -0.72, -0.38, 0, 0.38, 0.72, 1.0];
+      zLayers.forEach((zf, li) => {
+        const shrink = Math.sqrt(Math.max(0.14, 1 - zf * zf * 0.78));
+        const n = li === 3 ? 64 : li === 2 || li === 4 ? 46 : li === 1 || li === 5 ? 30 : 18;
+        for (let i = 0; i < n; i++) {
+          const t = (Math.PI * 2 * i) / n;
+          const x = 16 * Math.pow(Math.sin(t), 3) * shrink;
+          const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * shrink;
+          const z = zf * 7.8 * (0.65 + 0.35 * Math.abs(Math.sin(t)));
+          pts.push({
+            x, y, z,
+            size: li === 3 ? rand(1.7, 2.7) : rand(1.1, 2.1),
+            phase: rand(0, Math.PI * 2),
+            color:
+              Math.random() < 0.16
+                ? "#FFFFFF"
+                : Math.random() < 0.42
+                ? "#F0ABFC"
+                : Math.random() < 0.72
+                ? "#C084FC"
+                : "#FF77C8",
+            isRib: li === 3 && i % 4 === 0,
+          });
+        }
+      });
+
+      // 内部悬浮紫晶核星点
+      for (let i = 0; i < 65; i++) {
+        const t = rand(0, Math.PI * 2);
+        const r = Math.pow(Math.random(), 0.6) * 0.72;
+        const x = 16 * Math.pow(Math.sin(t), 3) * r;
+        const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * r;
+        const z = rand(-4.5, 4.5) * r;
+        pts.push({
+          x, y, z,
+          size: rand(1.0, 2.0),
+          phase: rand(0, Math.PI * 2),
+          color: Math.random() < 0.45 ? "#FFE4B5" : "#E879F9",
+          isRib: false,
+        });
+      }
+      this.crystalHeart.points = pts;
+
+      // 环绕 3D 爱心的双层星尘轨道环
+      const ring = [];
+      for (let i = 0; i < 84; i++) {
+        const a = (Math.PI * 2 * i) / 84;
+        const rad = 22.5 + rand(-1.4, 1.4);
+        ring.push({
+          a,
+          rad,
+          tiltX: i % 2 === 0 ? 0.36 : -0.32,
+          tiltZ: i % 2 === 0 ? -0.22 : 0.25,
+          size: rand(1.0, 2.0),
+          color: i % 3 === 0 ? "#8BE9FD" : i % 2 === 0 ? "#FFE4B5" : "#F5D0FE",
+        });
+      }
+      this.crystalHeart.ringPoints = ring;
+    }
+
+    // 触发 3D 紫水晶爱心高能心跳脉冲 + 漫天爱心礼花
+    pulseCrystalHeart() {
+      const ch = this.crystalHeart;
+      ch.spinBoost = 4.6;
+      ch.pulse = 1.0;
+      this._spawnShockwave(ch.cx, ch.cy, "#FF77C8", 155);
+      this._spawnShockwave(ch.cx, ch.cy, "#C084FC", 105);
+      this._triggerSkyFlash([232, 121, 249], 0.26);
+
+      // 从 3D 紫心四周爆射璀璨星尘
+      for (let i = 0; i < 42; i++) {
+        const a = (Math.PI * 2 * i) / 42 + rand(-0.06, 0.06);
+        const spd = rand(120, 240);
+        this.sparks.push({
+          x: ch.cx, y: ch.cy, px: ch.cx, py: ch.cy,
+          vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
+          drag: 0.945, g: 30,
+          alpha: 1, decay: rand(0.6, 0.95),
+          size: rand(1.6, 2.8),
+          color: i % 3 === 0 ? "#FFE4B5" : i % 2 === 0 ? "#FF77C8" : "#E879F9",
+          strobe: true,
+        });
+      }
+
+      if (this.sound) this.sound.playChime("open");
+      setTimeout(() => this.launch(this.w * 0.22, this.h * 0.28, "heart"), 120);
+      setTimeout(() => this.launch(this.w * 0.78, this.h * 0.28, "butterfly"), 260);
+    }
+
+    // 判断点击是否命中 3D 紫水晶爱心区域
+    hitTestCrystalHeart(x, y) {
+      const ch = this.crystalHeart;
+      return Math.hypot(x - ch.cx, y - ch.cy) <= ch.scale * 19;
+    }
+
+    // 一键启动 8.5 秒「漫天流星许愿雨」
+    startMeteorShower(duration = 8.5) {
+      this.meteorShowerLeft = Math.max(this.meteorShowerLeft, duration);
+      this.meteorSpawnCd = 0;
+      if (this.sound) this.sound.playChime("meteor");
+      // 首发 5 颗璀璨巨型流星齐划夜空
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => this._spawnShootingStar(true), i * 130);
+      }
+      setTimeout(() => this.launch(this.w * 0.5, this.h * 0.26, "word", "许个愿吧"), 700);
+    }
+
+    setMode(mode) {
+      this.currentMode = mode;
+    }
+
+    setAutoShow(flag, ambientOnly = false) {
+      this.autoShow = !!flag;
+      this.ambientOnly = !!ambientOnly;
+    }
+
+    // 划屏紫色仙女棒魔法星尘
+    addWandTrail(x, y, spawnMiniPop = false) {
+      for (let i = 0; i < 4; i++) {
+        const pal = pick(PURPLE_PALETTES);
+        this.sparks.push({
+          x: x + rand(-4, 4),
+          y: y + rand(-4, 4),
+          px: x,
+          py: y,
+          vx: rand(-45, 45),
+          vy: rand(-55, 25),
+          drag: 0.92,
+          g: 38,
+          alpha: 0.95,
+          decay: rand(1.4, 2.2),
+          size: rand(1.3, 2.6),
+          color: Math.random() < 0.35 ? "#FFFFFF" : pal.main,
+          strobe: true,
+        });
+      }
+      if (spawnMiniPop) {
+        const pal = pick(PURPLE_PALETTES);
+        for (let k = 0; k < 14; k++) {
+          const a = (Math.PI * 2 * k) / 14 + rand(-0.1, 0.1);
+          const spd = rand(55, 115);
+          this.sparks.push({
+            x,
+            y,
+            px: x,
+            py: y,
+            vx: Math.cos(a) * spd,
+            vy: Math.sin(a) * spd,
+            drag: 0.93,
+            g: 42,
+            alpha: 1,
+            decay: rand(1.1, 1.6),
+            size: rand(1.4, 2.2),
+            color: k % 2 === 0 ? pal.main : pal.accent,
+            strobe: true,
+          });
+        }
+      }
+    }
+
+    // 发射单枚礼花弹
+    launch(targetX, targetY, kind = null, customText = null, palette = null) {
+      const resolvedKind =
+        kind ||
+        (this.currentMode === "auto"
+          ? pick([
+              "willow",
+              "butterfly",
+              "heart",
+              "galaxy",
+              "saturn",
+              "crossette",
+              "star",
+              "peony",
+              "ring",
+              "rain",
+            ])
+          : this.currentMode);
+
+      if (resolvedKind === "salvo") {
+        this.launchFanSalvo();
+        return;
+      }
+
+      const tx = targetX != null ? targetX : rand(this.w * 0.12, this.w * 0.88);
+      const ty = targetY != null ? Math.min(targetY, this.horizonY - 58) : rand(this.h * 0.12, this.h * 0.48);
+      const sx = tx + rand(-this.w * 0.08, this.w * 0.08);
+      const sy = this.horizonY + 12;
+
+      let wordText = customText;
+      if (resolvedKind === "word" && !wordText) {
+        const seq = (window.NEW_YEAR_CONFIG && window.NEW_YEAR_CONFIG.skyWordsSequence) || ["2027", "大王万岁", "第88天"];
+        wordText = seq[this.wordCursor % seq.length];
+        this.wordCursor++;
+      }
+
+      const pal =
+        palette ||
+        (resolvedKind === "butterfly"
+          ? PURPLE_PALETTES[0]
+          : resolvedKind === "heart"
+          ? PURPLE_PALETTES[2]
+          : resolvedKind === "saturn"
+          ? PURPLE_PALETTES[3]
+          : resolvedKind === "willow" || resolvedKind === "word"
+          ? PURPLE_PALETTES[4]
+          : pick(PURPLE_PALETTES));
+
+      const flightTime = rand(0.58, 0.82);
+      const vx = (tx - sx) / flightTime;
+      const g = 360;
+      const vy = (ty - sy - 0.5 * g * flightTime * flightTime) / flightTime;
+
+      this.rockets.push({
+        x: sx,
+        y: sy,
+        px: sx,
+        py: sy,
+        vx,
+        vy,
+        g,
+        age: 0,
+        flightTime,
+        kind: resolvedKind,
+        wordText,
+        pal,
+      });
+
+      if (!this.ambientOnly && this.sound) {
+        const pan = (tx / Math.max(1, this.w)) * 2 - 1;
+        this.sound.playLaunch(pan);
+      }
+    }
+
+    // 7 枚湖岸扇形排炮齐射（超震撼排场！）
+    launchFanSalvo() {
+      const kinds = ["willow", "heart", "butterfly", "galaxy", "butterfly", "heart", "willow"];
+      for (let i = 0; i < 7; i++) {
+        const ratio = 0.12 + (i / 6) * 0.76;
+        const arcY = this.h * (0.34 - Math.sin((i / 6) * Math.PI) * 0.16);
+        setTimeout(() => {
+          this.launch(this.w * ratio, arcY, kinds[i], null, PURPLE_PALETTES[i % PURPLE_PALETTES.length]);
+        }, i * 110);
+      }
+    }
+
+    // 10 秒极致「紫晶烟花风暴」满屏狂欢！
+    startFireworkStorm(onDone) {
+      this.launchFanSalvo();
+      setTimeout(() => this.burstWordNow("大王万岁", this.w * 0.5, this.h * 0.28, PURPLE_PALETTES[0], 1.15), 900);
+
+      const waveTimes = [1400, 2100, 2800, 3600, 4400, 5200, 6100, 7000, 7900, 8800];
+      const types = ["butterfly", "heart", "galaxy", "saturn", "crossette", "star", "willow", "rain", "butterfly", "heart"];
+      waveTimes.forEach((ms, idx) => {
+        setTimeout(() => {
+          this.launch(this.w * rand(0.14, 0.44), this.h * rand(0.16, 0.4), types[idx]);
+          this.launch(this.w * rand(0.56, 0.86), this.h * rand(0.16, 0.4), types[(idx + 3) % types.length]);
+          if (idx === 4) {
+            this.burstWordNow("第88天 ♥", this.w * 0.5, this.h * 0.27, PURPLE_PALETTES[2], 1.1);
+            this.releaseLantern("大王 2027 快乐", false);
+            this.releaseLantern("第88天 ∞", false);
+          }
+          if (idx === 8) {
+            this.launchFanSalvo();
+            this.burstWordNow("2027", this.w * 0.5, this.h * 0.27, PURPLE_PALETTES[4], 1.25);
+          }
+        }, ms);
+      });
+
+      setTimeout(() => {
+        if (onDone) onDone();
+      }, 10200);
+    }
+
+    // 立即绽放炫光粒子写字
+    burstWordNow(text, cx, cy, pal = PURPLE_PALETTES[0], scaleMul = 1) {
+      const x = cx != null ? cx : this.w * 0.5;
+      const y = cy != null ? cy : this.h * 0.28;
+      this._spawnWordSparks(text, x, y, pal, scaleMul);
+      this._spawnShockwave(x, y, pal.main, 120);
+      this._triggerSkyFlash(pal.rgb, 0.22);
+      if (this.sound) {
+        const pan = (x / Math.max(1, this.w)) * 2 - 1;
+        this.sound.playBurst(1.25, pan, true);
+      }
+    }
+
+    // 放飞紫金发光孔明灯（默认连放 3 盏更有仪式感）
+    releaseLantern(wishText, triggerFirework = true) {
+      const count = triggerFirework ? 3 : 1;
+      for (let i = 0; i < count; i++) {
+        const x = rand(this.w * 0.18, this.w * 0.82);
+        const y = this.horizonY + 14 + i * 28;
+        this.lanterns.push({
+          x,
+          y,
+          baseX: x,
+          vy: rand(28, 42),
+          swayAmp: rand(14, 28),
+          swayFreq: rand(0.6, 1.2),
+          phase: rand(0, Math.PI * 2),
+          scale: i === 0 ? 1.12 : rand(0.75, 0.96),
+          wish: i === 0 ? (wishText || "大王万岁").slice(0, 12) : "",
+          age: 0,
+          alpha: 0,
+        });
+      }
+
+      if (triggerFirework && wishText) {
+        setTimeout(() => {
+          this.launch(this.w * 0.5, this.h * 0.27, "word", wishText.trim().slice(0, 8), PURPLE_PALETTES[0]);
+          this.launch(this.w * 0.22, this.h * 0.3, "butterfly");
+          this.launch(this.w * 0.78, this.h * 0.3, "heart");
+        }, 500);
+      }
+    }
+
+    // 跨年最后 10 秒烟花倒数 + 2027 紫晶狂欢盛典
+    startMidnightFinale(onStep, onComplete) {
+      let n = 10;
+      const step = () => {
+        if (n >= 1) {
+          if (onStep) onStep(n);
+          const pal = PURPLE_PALETTES[n % PURPLE_PALETTES.length];
+          this.burstWordNow(String(n), this.w * 0.5, this.h * 0.28, pal, 1.3);
+          this.launch(this.w * (n % 2 === 0 ? 0.17 : 0.83), this.h * 0.32, n % 3 === 0 ? "butterfly" : "willow");
+          n--;
+          setTimeout(step, 1000);
+        } else {
+          if (onStep) onStep(0);
+          const seq = (window.NEW_YEAR_CONFIG && window.NEW_YEAR_CONFIG.skyWordsSequence) || [
+            "2027",
+            "大王万岁",
+            "新年快乐",
+            "第88天",
+            "♥ 大王 ♥",
+          ];
+          this.launchFanSalvo();
+          seq.forEach((word, i) => {
+            setTimeout(() => {
+              const pal = PURPLE_PALETTES[i % PURPLE_PALETTES.length];
+              this.burstWordNow(word, this.w * 0.5, this.h * 0.27, pal, i === 0 ? 1.28 : 1.08);
+              this.launch(this.w * rand(0.14, 0.3), this.h * rand(0.2, 0.38), i % 2 === 0 ? "butterfly" : "galaxy");
+              this.launch(this.w * rand(0.7, 0.86), this.h * rand(0.2, 0.38), i % 2 === 0 ? "heart" : "saturn");
+            }, 420 + i * 2300);
+          });
+          setTimeout(() => {
+            this.launchFanSalvo();
+            if (onComplete) onComplete();
+          }, 420 + seq.length * 2300 + 700);
+        }
+      };
+      step();
+    }
+
+    _spawnShockwave(x, y, color, maxR = 90) {
+      this.shockwaves.push({ x, y, r: 8, maxR, color, alpha: 0.78 });
+    }
+
+    _burstRocket(r) {
+      const pan = (r.x / Math.max(1, this.w)) * 2 - 1;
+
+      if (r.kind === "word") {
+        this._spawnWordSparks(r.wordText || "2027", r.x, r.y, r.pal, 1.08);
+        this._spawnShockwave(r.x, r.y, r.pal.main, 125);
+        this._triggerSkyFlash(r.pal.rgb, 0.2);
+        if (!this.ambientOnly && this.sound) this.sound.playBurst(1.15, pan, true);
+        return;
+      }
+
+      this._triggerSkyFlash(r.pal.rgb, 0.2);
+      this._spawnShockwave(r.x, r.y, r.pal.main, r.kind === "willow" ? 130 : 95);
+      if (!this.ambientOnly && this.sound) {
+        this.sound.playBurst(1.15, pan, ["willow", "crossette", "butterfly", "rain"].includes(r.kind));
+      }
+
+      // 炽亮中心紫白星核闪光
+      this.sparks.push({
+        x: r.x, y: r.y, px: r.x, py: r.y,
+        vx: 0, vy: 0, drag: 1, g: 0,
+        alpha: 1, decay: 3.2, size: 22, color: "#FFFFFF", isFlash: true,
+      });
+
+      const mobile = Math.min(this.w, this.h) < 520;
+
+      // 1. 梦幻紫蝴蝶曲线（数学蝶翼方程）
+      if (r.kind === "butterfly") {
+        const count = 130;
+        const sc = mobile ? 26 : 38;
+        for (let i = 0; i < count; i++) {
+          const t = (Math.PI * 2 * i) / count;
+          const rad = Math.exp(Math.cos(t)) - 2 * Math.cos(4 * t) + Math.pow(Math.sin(t / 12), 5);
+          const bx = Math.sin(t) * rad * sc;
+          const by = -Math.cos(t) * rad * sc;
+          this.sparks.push({
+            x: r.x, y: r.y, px: r.x, py: r.y,
+            vx: bx * 1.45, vy: by * 1.45,
+            drag: 0.945, g: 30,
+            alpha: 1, decay: rand(0.42, 0.62),
+            size: rand(1.8, 3.0),
+            color: i % 4 === 0 ? "#FFF3FF" : i % 2 === 0 ? "#E879F9" : "#A855F7",
+            strobe: true,
+          });
+        }
+        return;
+      }
+
+      // 2. 双层玫瑰紫爱心
+      if (r.kind === "heart") {
+        const layers = [
+          { n: 90, sc: mobile ? 6.2 : 9.0, col: "#FF77C8" },
+          { n: 56, sc: mobile ? 3.8 : 5.5, col: "#FFF1FF" },
+        ];
+        layers.forEach((L) => {
+          for (let i = 0; i < L.n; i++) {
+            const t = (Math.PI * 2 * i) / L.n;
+            const hx = 16 * Math.pow(Math.sin(t), 3);
+            const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+            this.sparks.push({
+              x: r.x, y: r.y, px: r.x, py: r.y,
+              vx: hx * L.sc, vy: hy * L.sc,
+              drag: 0.952, g: 38,
+              alpha: 1, decay: rand(0.42, 0.64),
+              size: rand(1.8, 2.9),
+              color: i % 5 === 0 ? "#FFE4B5" : L.col,
+              strobe: true,
+            });
+          }
+        });
+        return;
+      }
+
+      // 3. 银河三臂旋转螺旋
+      if (r.kind === "galaxy") {
+        const arms = 3;
+        const perArm = 40;
+        for (let a = 0; a < arms; a++) {
+          for (let i = 0; i < perArm; i++) {
+            const frac = i / perArm;
+            const ang = (a * Math.PI * 2) / arms + frac * 4.4;
+            const spd = 45 + frac * (mobile ? 180 : 250);
+            this.sparks.push({
+              x: r.x, y: r.y, px: r.x, py: r.y,
+              vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+              drag: 0.954, g: 32,
+              spin: 1.8,
+              alpha: 1, decay: rand(0.42, 0.66),
+              size: rand(1.6, 2.8),
+              color: frac < 0.35 ? "#FFFFFF" : frac < 0.7 ? "#C084FC" : "#8BE9FD",
+              strobe: true,
+            });
+          }
+        }
+        return;
+      }
+
+      // 4. 土星三维倾斜光环 + 紫白核心
+      if (r.kind === "saturn") {
+        const tilt = rand(-0.42, 0.42);
+        const ct = Math.cos(tilt), st = Math.sin(tilt);
+        const rx = mobile ? 200 : 275;
+        const ry = rx * 0.32;
+        for (let i = 0; i < 88; i++) {
+          const t = (Math.PI * 2 * i) / 88;
+          const ox = Math.cos(t) * rx;
+          const oy = Math.sin(t) * ry;
+          this.sparks.push({
+            x: r.x, y: r.y, px: r.x, py: r.y,
+            vx: ox * ct - oy * st, vy: ox * st + oy * ct,
+            drag: 0.955, g: 36,
+            alpha: 1, decay: rand(0.45, 0.65),
+            size: rand(1.8, 2.6),
+            color: i % 3 === 0 ? "#8BE9FD" : "#F0ABFC",
+            strobe: true,
+          });
+        }
+        // 星球核心球体
+        for (let i = 0; i < 48; i++) {
+          const a = rand(0, Math.PI * 2);
+          const spd = rand(25, mobile ? 85 : 115);
+          this.sparks.push({
+            x: r.x, y: r.y, px: r.x, py: r.y,
+            vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
+            drag: 0.95, g: 45,
+            alpha: 1, decay: rand(0.55, 0.8),
+            size: rand(1.6, 2.5),
+            color: i % 2 === 0 ? "#FFE4B5" : "#FFFFFF",
+          });
+        }
+        return;
+      }
+
+      // 5. 八芒星辰礼花
+      if (r.kind === "star") {
+        const points = 8;
+        const total = 112;
+        const baseR = mobile ? 170 : 240;
+        for (let i = 0; i < total; i++) {
+          const t = (Math.PI * 2 * i) / total;
+          const mod = 0.48 + 0.52 * Math.abs(Math.cos((points * t) / 2));
+          const spd = baseR * mod;
+          this.sparks.push({
+            x: r.x, y: r.y, px: r.x, py: r.y,
+            vx: Math.cos(t) * spd, vy: Math.sin(t) * spd,
+            drag: 0.954, g: 48,
+            alpha: 1, decay: rand(0.48, 0.72),
+            size: rand(1.8, 2.8),
+            color: mod > 0.82 ? "#FFE8C8" : r.pal.main,
+            strobe: true,
+          });
+        }
+        return;
+      }
+
+      // 6. 紫金长拖尾垂柳（超高密度）
+      if (r.kind === "willow") {
+        const count = 135;
+        for (let i = 0; i < count; i++) {
+          const a = rand(0, Math.PI * 2);
+          const spd = rand(40, mobile ? 210 : 285);
+          this.sparks.push({
+            x: r.x, y: r.y, px: r.x, py: r.y,
+            vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 22,
+            drag: 0.952, g: 105,
+            alpha: 1, decay: rand(0.3, 0.48),
+            size: rand(1.5, 2.6),
+            color: i % 3 === 0 ? "#FFE4B5" : i % 3 === 1 ? "#E879F9" : "#D8B4FE",
+            strobe: true,
+          });
+        }
+        return;
+      }
+
+      // 7. 二次裂变紫粉繁花
+      if (r.kind === "crossette") {
+        const count = 26;
+        for (let i = 0; i < count; i++) {
+          const a = (Math.PI * 2 * i) / count + rand(-0.08, 0.08);
+          const spd = rand(140, mobile ? 205 : 265);
+          this.sparks.push({
+            x: r.x, y: r.y, px: r.x, py: r.y,
+            vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
+            drag: 0.95, g: 56,
+            alpha: 1, decay: 0.92,
+            size: 2.8,
+            color: r.pal.main,
+            split: true,
+            splitColor: pick(["#FF77C8", "#FFE4B5", "#8BE9FD", "#E879F9"]),
+          });
+        }
+        return;
+      }
+
+      // 8. 高空星瀑紫雨
+      if (r.kind === "rain") {
+        const count = 110;
+        for (let i = 0; i < count; i++) {
+          const a = rand(0, Math.PI * 2);
+          const spd = rand(30, mobile ? 185 : 250);
+          this.sparks.push({
+            x: r.x, y: r.y, px: r.x, py: r.y,
+            vx: Math.cos(a) * spd, vy: Math.sin(a) * spd * 0.65 - 35,
+            drag: 0.935, g: 75,
+            alpha: 1, decay: rand(0.28, 0.45),
+            size: rand(1.6, 2.5),
+            color: i % 2 === 0 ? "#F5D0FE" : "#FFE4B5",
+            strobe: true,
+          });
+        }
+        return;
+      }
+
+      // 9. 三重星环脉冲
+      if (r.kind === "ring") {
+        [1.0, 0.68, 0.4].forEach((mul, idx) => {
+          const n = 56;
+          const spd = (mobile ? 185 : 250) * mul;
+          for (let i = 0; i < n; i++) {
+            const a = (Math.PI * 2 * i) / n + idx * 0.06;
+            this.sparks.push({
+              x: r.x, y: r.y, px: r.x, py: r.y,
+              vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
+              drag: 0.956, g: 48,
+              alpha: 1, decay: rand(0.5, 0.72),
+              size: 2.3 - idx * 0.3,
+              color: idx === 0 ? r.pal.main : idx === 1 ? "#FF77C8" : "#FFFFFF",
+              strobe: true,
+            });
+          }
+        });
+        return;
+      }
+
+      // 10. 默认双色紫晶大牡丹
+      const outerN = 96;
+      for (let i = 0; i < outerN; i++) {
+        const a = rand(0, Math.PI * 2);
+        const spd = rand(80, mobile ? 210 : 275);
+        this.sparks.push({
+          x: r.x, y: r.y, px: r.x, py: r.y,
+          vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
+          drag: 0.956, g: 62,
+          alpha: 1, decay: rand(0.48, 0.76),
+          size: rand(1.6, 2.8),
+          color: i % 3 === 0 ? r.pal.sub : r.pal.main,
+          strobe: Math.random() < 0.45,
+        });
+      }
+      for (let i = 0; i < 40; i++) {
+        const a = rand(0, Math.PI * 2);
+        const spd = rand(25, 95);
+        this.sparks.push({
+          x: r.x, y: r.y, px: r.x, py: r.y,
+          vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
+          drag: 0.95, g: 50,
+          alpha: 1, decay: rand(0.6, 0.88),
+          size: rand(1.4, 2.2),
+          color: r.pal.accent,
+          strobe: true,
+        });
+      }
+    }
+
+    // 3D 炫光粒子天空写字
+    _spawnWordSparks(text, cx, cy, pal, scaleMul = 1) {
+      const clean = String(text || "2027").trim();
+      const cw = 540;
+      const ch = 160;
+      this.textCanvas.width = cw;
+      this.textCanvas.height = ch;
+      const tc = this.textCtx;
+      tc.clearRect(0, 0, cw, ch);
+
+      const baseFont = clean.length <= 2 ? 104 : clean.length <= 4 ? 82 : clean.length <= 6 ? 64 : 50;
+      tc.font = `700 ${baseFont}px "Songti SC", "STSong", "Microsoft YaHei", serif`;
+      tc.textAlign = "center";
+      tc.textBaseline = "middle";
+      tc.fillStyle = "#FFFFFF";
+      tc.fillText(clean, cw / 2, ch / 2);
+
+      const img = tc.getImageData(0, 0, cw, ch).data;
+      const step = clean.length <= 2 ? 4 : 5;
+      const responsiveScale = (Math.min(this.w * 0.86, 560) / cw) * scaleMul;
+
+      for (const ws of this.wordSparks) {
+        ws.life = Math.min(ws.life, ws.age + 0.45);
+      }
+
+      const pts = [];
+      for (let y = 0; y < ch; y += step) {
+        for (let x = 0; x < cw; x += step) {
+          if (img[(y * cw + x) * 4 + 3] > 135) {
+            pts.push({
+              tx: cx + (x - cw / 2) * responsiveScale,
+              ty: cy + (y - ch / 2) * responsiveScale,
+            });
+          }
+        }
+      }
+
+      const maxPts = 360;
+      const stride = pts.length > maxPts ? Math.ceil(pts.length / maxPts) : 1;
+
+      for (let i = 0; i < pts.length; i += stride) {
+        const p = pts[i];
+        this.wordSparks.push({
+          x: cx + rand(-30, 30),
+          y: cy + rand(-30, 30),
+          tx: p.tx,
+          ty: p.ty,
+          vy: 0,
+          age: 0,
+          life: rand(2.6, 3.3),
+          size: rand(1.9, 3.0),
+          color: Math.random() < 0.3 ? "#FFFFFF" : Math.random() < 0.65 ? pal.main : "#FFE4B5",
+          phase: rand(0, Math.PI * 2),
+        });
+      }
+    }
+
+    _triggerSkyFlash(rgb, alpha) {
+      this.skyFlash.r = rgb[0];
+      this.skyFlash.g = rgb[1];
+      this.skyFlash.b = rgb[2];
+      this.skyFlash.alpha = Math.min(0.28, Math.max(this.skyFlash.alpha, alpha));
+    }
+
+    _spawnShootingStar(epic = false) {
+      const col = pick(["#F5D0FE", "#FFE8C8", "#BAE6FD", "#FF8AD4", "#FFFFFF"]);
+      this.shootingStars.push({
+        x: rand(this.w * 0.12, this.w * 1.04),
+        y: rand(8, this.horizonY * (epic ? 0.52 : 0.38)),
+        vx: -rand(epic ? 540 : 480, epic ? 920 : 760),
+        vy: rand(epic ? 210 : 160, epic ? 380 : 290),
+        len: rand(epic ? 140 : 95, epic ? 240 : 165),
+        width: epic ? rand(2.4, 3.8) : 2.1,
+        alpha: 1,
+        epic,
+        color: col,
+      });
+    }
+
+    loop(ts) {
+      const dt = Math.min(0.035, (ts - this.lastTs) / 1000);
+      this.lastTs = ts;
+      const tSec = ts / 1000;
+
+      // 高密华丽自动表演节奏（成双成对绽放，告别冷清！）
+      if (this.autoShow) {
+        this.autoTimer -= dt;
+        if (this.autoTimer <= 0) {
+          this.launch();
+          if (!this.ambientOnly && Math.random() < 0.58) {
+            setTimeout(() => this.launch(), rand(180, 380));
+          }
+          if (!this.ambientOnly && Math.random() < 0.18) {
+            setTimeout(() => this.launch(null, null, pick(["butterfly", "heart", "galaxy"])), 520);
+          }
+          this.autoTimer = this.ambientOnly ? rand(1.1, 1.8) : rand(0.72, 1.32);
+        }
+      }
+
+      // 漫天流星许愿雨连发引擎 + 常态流星
+      if (this.meteorShowerLeft > 0) {
+        this.meteorShowerLeft -= dt;
+        this.meteorSpawnCd -= dt;
+        if (this.meteorSpawnCd <= 0) {
+          this._spawnShootingStar(true);
+          if (Math.random() < 0.45) this._spawnShootingStar(true);
+          this.meteorSpawnCd = rand(0.11, 0.24);
+        }
+      } else if (Math.random() < dt * 0.55) {
+        this._spawnShootingStar(false);
+      }
+
+      this._update(dt);
+      this._render(tSec);
+
+      if (this.running) {
+        requestAnimationFrame((nextTs) => this.loop(nextTs));
+      }
+    }
+
+    _update(dt) {
+      // 更新 3D 旋转紫水晶爱心自转与脉冲
+      const ch = this.crystalHeart;
+      ch.angleY += dt * (0.72 + ch.spinBoost);
+      ch.spinBoost *= Math.pow(0.18, dt);
+      ch.pulse *= Math.pow(0.08, dt);
+
+      if (this.skyFlash.alpha > 0.002) {
+        this.skyFlash.alpha *= Math.pow(0.05, dt);
+      } else {
+        this.skyFlash.alpha = 0;
+      }
+
+      // 萤火虫漂浮
+      for (const f of this.fireflies) {
+        f.x += (f.vx + Math.sin(this.lastTs * 0.001 + f.phase) * 10) * dt;
+        f.y += f.vy * dt;
+        if (f.y < -12) {
+          f.y = this.h + 10;
+          f.x = Math.random() * this.w;
+        }
+        if (f.x < -12) f.x = this.w + 10;
+        if (f.x > this.w + 12) f.x = -10;
+      }
+
+      // 冲击波光环
+      for (let i = this.shockwaves.length - 1; i >= 0; i--) {
+        const sw = this.shockwaves[i];
+        sw.r += (sw.maxR - sw.r) * Math.min(1, dt * 6.5);
+        sw.alpha -= dt * 1.65;
+        if (sw.alpha <= 0.02) this.shockwaves.splice(i, 1);
+      }
+
+      // 升空弹
+      for (let i = this.rockets.length - 1; i >= 0; i--) {
+        const r = this.rockets[i];
+        r.px = r.x;
+        r.py = r.y;
+        r.age += dt;
+        r.vy += r.g * dt;
+        r.x += r.vx * dt;
+        r.y += r.vy * dt;
+
+        // 紫金璀璨尾焰
+        this.sparks.push({
+          x: r.x + rand(-1.8, 1.8),
+          y: r.y + rand(-1.8, 1.8),
+          px: r.x,
+          py: r.y,
+          vx: rand(-22, 22),
+          vy: rand(12, 42),
+          drag: 0.93,
+          g: 28,
+          alpha: 0.88,
+          decay: 2.5,
+          size: rand(1.1, 1.9),
+          color: Math.random() < 0.5 ? "#F5D0FE" : "#FFE4B5",
+        });
+
+        if (r.age >= r.flightTime || r.vy >= 20) {
+          this._burstRocket(r);
+          this.rockets.splice(i, 1);
+        }
+      }
+
+      // 烟花火花
+      for (let i = this.sparks.length - 1; i >= 0; i--) {
+        const s = this.sparks[i];
+        s.px = s.x;
+        s.py = s.y;
+
+        if (s.isFlash) {
+          s.size += dt * 95;
+          s.alpha -= s.decay * dt;
+          if (s.alpha <= 0) this.sparks.splice(i, 1);
+          continue;
+        }
+
+        const df = Math.pow(s.drag, dt * 60);
+        s.vx *= df;
+        s.vy *= df;
+        if (s.spin) {
+          const ang = s.spin * dt;
+          const nvx = s.vx * Math.cos(ang) - s.vy * Math.sin(ang);
+          const nvy = s.vx * Math.sin(ang) + s.vy * Math.cos(ang);
+          s.vx = nvx;
+          s.vy = nvy;
+        }
+        s.vy += s.g * dt;
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        s.alpha -= s.decay * dt;
+
+        if (s.split && s.alpha < 0.46) {
+          s.split = false;
+          for (let k = 0; k < 10; k++) {
+            const a = (Math.PI * 2 * k) / 10 + rand(-0.2, 0.2);
+            const spd = rand(52, 108);
+            this.sparks.push({
+              x: s.x, y: s.y, px: s.x, py: s.y,
+              vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
+              drag: 0.945, g: 52,
+              alpha: 0.98, decay: rand(0.85, 1.25),
+              size: 1.7,
+              color: s.splitColor || "#F5D0FE",
+              strobe: true,
+            });
+          }
+        }
+
+        if (s.alpha <= 0.02 || s.y > this.horizonY + 10) {
+          this.sparks.splice(i, 1);
+        }
+      }
+
+      // 粒子写字星尘
+      for (let i = this.wordSparks.length - 1; i >= 0; i--) {
+        const ws = this.wordSparks[i];
+        ws.age += dt;
+        if (ws.age < 1.65) {
+          const ease = Math.min(1, dt * 8.2);
+          ws.x += (ws.tx - ws.x) * ease;
+          ws.y += (ws.ty - ws.y) * ease;
+        } else {
+          ws.vy += 18 * dt;
+          ws.x += Math.sin(ws.age * 3.2 + ws.phase) * 10 * dt;
+          ws.y += ws.vy * dt;
+        }
+        if (ws.age >= ws.life) this.wordSparks.splice(i, 1);
+      }
+
+      // 流星更新（巨型许愿流星沿途洒落璀璨紫金碎屑！）
+      for (let i = this.shootingStars.length - 1; i >= 0; i--) {
+        const st = this.shootingStars[i];
+        st.x += st.vx * dt;
+        st.y += st.vy * dt;
+        st.alpha -= dt * (st.epic ? 0.82 : 1.05);
+        if (st.epic && Math.random() < 0.65 && st.y < this.horizonY - 20) {
+          this.sparks.push({
+            x: st.x + rand(-2, 2),
+            y: st.y + rand(-2, 2),
+            px: st.x,
+            py: st.y,
+            vx: rand(-25, 25),
+            vy: rand(5, 35),
+            drag: 0.92,
+            g: 26,
+            alpha: st.alpha * 0.85,
+            decay: 2.2,
+            size: rand(1.0, 2.0),
+            color: st.color,
+            strobe: true,
+          });
+        }
+        if (st.alpha <= 0 || st.y > this.horizonY) this.shootingStars.splice(i, 1);
+      }
+
+      // 孔明灯
+      for (let i = this.lanterns.length - 1; i >= 0; i--) {
+        const l = this.lanterns[i];
+        l.age += dt;
+        l.alpha = Math.min(1, l.age * 1.2);
+        l.y -= l.vy * dt;
+        l.x = l.baseX + Math.sin(l.age * l.swayFreq + l.phase) * l.swayAmp;
+        if (l.y < -80) this.lanterns.splice(i, 1);
+      }
+    }
+
+    _render(tSec) {
+      const ctx = this.ctx;
+      const fx = this.fxCtx;
+      const W = this.w;
+      const H = this.h;
+      const hy = this.horizonY;
+
+      // ---------- 1. 深邃宇宙紫夜空基底 ----------
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, hy);
+      skyGrad.addColorStop(0, "#05010E");
+      skyGrad.addColorStop(0.45, "#110529");
+      skyGrad.addColorStop(0.82, "#220A49");
+      skyGrad.addColorStop(1, "#351264");
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, W, hy);
+
+      // 斜贯夜空的银河紫雾带
+      ctx.save();
+      ctx.translate(W * 0.5, hy * 0.42);
+      ctx.rotate(-0.34);
+      const mw = ctx.createRadialGradient(0, 0, 10, 0, 0, W * 0.65);
+      mw.addColorStop(0, "rgba(192, 132, 252, 0.14)");
+      mw.addColorStop(0.45, "rgba(139, 92, 246, 0.08)");
+      mw.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = mw;
+      ctx.scale(1.6, 0.36);
+      ctx.beginPath();
+      ctx.arc(0, 0, W * 0.55, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // ---------- 2. 流动梦幻紫色极光幕布（Aurora Borealis） ----------
+      this._drawAurora(ctx, W, hy, tSec);
+
+      // 烟花照亮夜空的瞬时紫晶泛光
+      if (this.skyFlash.alpha > 0.002) {
+        const { r, g, b, alpha } = this.skyFlash;
+        const glow = ctx.createRadialGradient(W * 0.5, hy * 0.4, 15, W * 0.5, hy * 0.4, Math.max(W, H) * 0.72);
+        glow.addColorStop(0, `rgba(${r},${g},${b},${alpha.toFixed(3)})`);
+        glow.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, hy);
+      }
+
+      // ---------- 3. 繁星 + 十字星芒 + 梦幻大月牙 ----------
+      for (const st of this.stars) {
+        const a = st.baseA * (0.5 + 0.5 * Math.sin(tSec * st.speed + st.phase));
+        ctx.globalAlpha = a;
+        ctx.fillStyle = st.tint;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (st.hero && a > 0.55) {
+          ctx.strokeStyle = st.tint;
+          ctx.lineWidth = 0.8;
+          const sp = st.r * 3.6;
+          ctx.beginPath();
+          ctx.moveTo(st.x - sp, st.y);
+          ctx.lineTo(st.x + sp, st.y);
+          ctx.moveTo(st.x, st.y - sp);
+          ctx.lineTo(st.x, st.y + sp);
+          ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1;
+
+      // 梦幻发光星月（右上角紫金月晕）
+      const moonX = W * 0.85;
+      const moonY = Math.max(88, H * 0.14);
+      const mHalo = ctx.createRadialGradient(moonX, moonY, 6, moonX, moonY, 82);
+      mHalo.addColorStop(0, "rgba(245, 208, 254, 0.34)");
+      mHalo.addColorStop(0.45, "rgba(168, 85, 247, 0.14)");
+      mHalo.addColorStop(1, "rgba(168, 85, 247, 0)");
+      ctx.fillStyle = mHalo;
+      ctx.beginPath();
+      ctx.arc(moonX, moonY, 82, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.fillStyle = "#FFF4E6";
+      ctx.beginPath();
+      ctx.arc(moonX, moonY, 18, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#12062B";
+      ctx.beginPath();
+      ctx.arc(moonX - 7.5, moonY - 4, 16.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // 流星许愿雨（带炽亮流星头 + 十字星芒 + 极光长尾）
+      for (const st of this.shootingStars) {
+        const mag = Math.hypot(st.vx, st.vy) || 1;
+        const tx = st.x - (st.vx / mag) * st.len;
+        const ty = st.y - (st.vy / mag) * st.len;
+        const grad = ctx.createLinearGradient(st.x, st.y, tx, ty);
+        grad.addColorStop(0, `rgba(255,255,255,${st.alpha})`);
+        grad.addColorStop(0.25, `rgba(245,208,254,${st.alpha * 0.88})`);
+        grad.addColorStop(0.6, `rgba(192,132,252,${st.alpha * 0.45})`);
+        grad.addColorStop(1, "rgba(168,85,247,0)");
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = st.width || 2.1;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(st.x, st.y);
+        ctx.lineTo(tx, ty);
+        ctx.stroke();
+
+        // 炽亮流星头部光核
+        ctx.globalAlpha = st.alpha;
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.epic ? 2.8 : 1.7, 0, Math.PI * 2);
+        ctx.fill();
+        if (st.epic) {
+          ctx.strokeStyle = "#FFF0FF";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(st.x - 9, st.y);
+          ctx.lineTo(st.x + 9, st.y);
+          ctx.moveTo(st.x, st.y - 9);
+          ctx.lineTo(st.x, st.y + 9);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      // ---------- 3.5 真·3D 旋转紫水晶爱心（含晶面光脉 + 双星尘环） ----------
+      this._drawCrystalHeart3D(ctx, tSec);
+
+      // ---------- 4. 离屏烟花光层（绚丽长拖尾 + 冲击波 + 粒子字） ----------
+      fx.globalCompositeOperation = "destination-out";
+      fx.fillStyle = "rgba(0, 0, 0, 0.16)";
+      fx.fillRect(0, 0, W, H);
+      fx.globalCompositeOperation = "lighter";
+
+      // 爆心冲击波环
+      for (const sw of this.shockwaves) {
+        fx.globalAlpha = Math.max(0, sw.alpha * 0.45);
+        fx.strokeStyle = sw.color;
+        fx.lineWidth = 2.2;
+        fx.beginPath();
+        fx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+        fx.stroke();
+      }
+      fx.globalAlpha = 1;
+
+      for (const r of this.rockets) {
+        fx.strokeStyle = "#FFF0FF";
+        fx.lineWidth = 2.4;
+        fx.beginPath();
+        fx.moveTo(r.px, r.py);
+        fx.lineTo(r.x, r.y);
+        fx.stroke();
+      }
+
+      for (const s of this.sparks) {
+        if (s.isFlash) {
+          const g = fx.createRadialGradient(s.x, s.y, 1, s.x, s.y, s.size);
+          g.addColorStop(0, `rgba(255,245,255,${s.alpha * 0.85})`);
+          g.addColorStop(0.5, `rgba(232,121,249,${s.alpha * 0.35})`);
+          g.addColorStop(1, "rgba(168,85,247,0)");
+          fx.fillStyle = g;
+          fx.beginPath();
+          fx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+          fx.fill();
+          continue;
+        }
+        const tw = s.strobe ? 0.55 + 0.45 * Math.sin(tSec * 30 + s.x) : 1;
+        fx.globalAlpha = Math.max(0, s.alpha * tw);
+        fx.strokeStyle = s.color;
+        fx.lineWidth = s.size;
+        fx.lineCap = "round";
+        fx.beginPath();
+        fx.moveTo(s.px, s.py);
+        fx.lineTo(s.x, s.y);
+        fx.stroke();
+      }
+      fx.globalAlpha = 1;
+
+      for (const ws of this.wordSparks) {
+        const fadeOut = ws.age > ws.life - 0.75 ? (ws.life - ws.age) / 0.75 : 1;
+        const fadeIn = Math.min(1, ws.age * 4);
+        const tw = 0.72 + 0.28 * Math.sin(tSec * 14 + ws.phase);
+        fx.globalAlpha = Math.max(0, fadeIn * fadeOut * tw);
+        fx.fillStyle = ws.color;
+        fx.beginPath();
+        fx.arc(ws.x, ws.y, ws.size, 0, Math.PI * 2);
+        fx.fill();
+      }
+      fx.globalAlpha = 1;
+
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      ctx.drawImage(this.fxCanvas, 0, 0, W, H);
+      ctx.restore();
+
+      // ---------- 5. 孔明灯与梦幻荧光萤火虫 ----------
+      for (const l of this.lanterns) this._drawLantern(ctx, l, tSec);
+
+      for (const f of this.fireflies) {
+        const a = 0.28 + 0.55 * (0.5 + 0.5 * Math.sin(tSec * 3 + f.phase));
+        ctx.globalAlpha = a;
+        ctx.fillStyle = f.color;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // ---------- 6. 梦幻星夜城堡轮廓 + 紫镜湖面动态倒影 ----------
+      this._drawCastleHorizonAndLake(ctx, W, H, hy, tSec);
+    }
+
+    _drawCrystalHeart3D(ctx, tSec) {
+      const ch = this.crystalHeart;
+      const cx = ch.cx;
+      const cy = ch.cy + Math.sin(tSec * 1.8) * 6;
+      const beat = 1 + 0.045 * Math.sin(tSec * 4.2) + ch.pulse * 0.24;
+      const sc = ch.scale * beat;
+      const ay = ch.angleY;
+      const ax = 0.22 + Math.sin(tSec * 0.9) * 0.08;
+      const cosY = Math.cos(ay), sinY = Math.sin(ay);
+      const cosX = Math.cos(ax), sinX = Math.sin(ax);
+      const fov = 95;
+
+      // 中心紫水晶光晕
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      const glowR = sc * 26;
+      const halo = ctx.createRadialGradient(cx, cy, 4, cx, cy, glowR);
+      halo.addColorStop(0, `rgba(232, 121, 249, ${(0.24 + ch.pulse * 0.22).toFixed(3)})`);
+      halo.addColorStop(0.45, "rgba(168, 85, 247, 0.11)");
+      halo.addColorStop(1, "rgba(168, 85, 247, 0)");
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(cx, cy, glowR, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 投影全部 3D 顶点与星环顶点并按深度排序
+      const projected = [];
+      const ribs = [];
+
+      for (const p of ch.points) {
+        const x1 = p.x * cosY - p.z * sinY;
+        const z1 = p.x * sinY + p.z * cosY;
+        const y2 = p.y * cosX - z1 * sinX;
+        const z2 = p.y * sinX + z1 * cosX;
+        const persp = fov / (fov + z2 + 26);
+        const sx = cx + x1 * sc * persp;
+        const sy = cy + y2 * sc * persp;
+        const item = {
+          sx, sy, z: z2, persp,
+          r: p.size * persp * (0.9 + 0.3 * Math.sin(tSec * 5 + p.phase)),
+          color: p.color,
+          sparkle: p.isRib,
+        };
+        projected.push(item);
+        if (p.isRib) ribs.push(item);
+      }
+
+      for (const rp of ch.ringPoints) {
+        const a = rp.a + tSec * 0.75;
+        let rx = Math.cos(a) * rp.rad;
+        let ry = Math.sin(a) * rp.rad * 0.38;
+        let rz = Math.sin(a) * rp.rad;
+        // 环倾角旋转
+        const ry1 = ry * Math.cos(rp.tiltX) - rz * Math.sin(rp.tiltX);
+        const rz1 = ry * Math.sin(rp.tiltX) + rz * Math.cos(rp.tiltX);
+        const rx2 = rx * Math.cos(rp.tiltZ) - ry1 * Math.sin(rp.tiltZ);
+        const ry2 = rx * Math.sin(rp.tiltZ) + ry1 * Math.cos(rp.tiltZ);
+        const persp = fov / (fov + rz1 + 26);
+        projected.push({
+          sx: cx + rx2 * sc * persp,
+          sy: cy + ry2 * sc * persp,
+          z: rz1,
+          persp,
+          r: rp.size * persp,
+          color: rp.color,
+          sparkle: false,
+        });
+      }
+
+      projected.sort((a, b) => b.z - a.z);
+
+      // 细腻晶面折射棱线（连接主心形骨架点形成紫水晶切割感）
+      if (ribs.length > 2) {
+        ctx.strokeStyle = "rgba(240, 171, 252, 0.24)";
+        ctx.lineWidth = 0.85;
+        ctx.beginPath();
+        for (let i = 0; i < ribs.length; i++) {
+          const cur = ribs[i];
+          const nxt = ribs[(i + 1) % ribs.length];
+          ctx.moveTo(cur.sx, cur.sy);
+          ctx.lineTo(nxt.sx, nxt.sy);
+          ctx.moveTo(cur.sx, cur.sy);
+          ctx.lineTo(cx, cy + sc * 1.2);
+        }
+        ctx.stroke();
+      }
+
+      // 绘制深度渐变粒子与前排钻石星芒
+      for (const pt of projected) {
+        const depthAlpha = Math.max(0.22, Math.min(1, (pt.persp - 0.55) * 2.1));
+        ctx.globalAlpha = depthAlpha;
+        ctx.fillStyle = pt.color;
+        ctx.beginPath();
+        ctx.arc(pt.sx, pt.sy, Math.max(0.6, pt.r), 0, Math.PI * 2);
+        ctx.fill();
+
+        if (pt.sparkle && pt.z < 0 && depthAlpha > 0.72) {
+          ctx.strokeStyle = "#FFFFFF";
+          ctx.lineWidth = 0.7;
+          const sp = pt.r * 3.2;
+          ctx.beginPath();
+          ctx.moveTo(pt.sx - sp, pt.sy);
+          ctx.lineTo(pt.sx + sp, pt.sy);
+          ctx.moveTo(pt.sx, pt.sy - sp);
+          ctx.lineTo(pt.sx, pt.sy + sp);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    _drawAurora(ctx, W, hy, tSec) {
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      const ribbons = [
+        { yBase: hy * 0.28, amp: 32, freq: 0.0042, speed: 0.45, h: 125, c1: "rgba(168,85,247,0.22)", c2: "rgba(232,121,249,0.0)" },
+        { yBase: hy * 0.38, amp: 24, freq: 0.0056, speed: -0.35, h: 105, c1: "rgba(244,114,182,0.16)", c2: "rgba(139,92,246,0.0)" },
+        { yBase: hy * 0.22, amp: 20, freq: 0.0034, speed: 0.28, h: 90, c1: "rgba(139,233,253,0.11)", c2: "rgba(168,85,247,0.0)" },
+      ];
+      const step = Math.max(20, Math.floor(W / 32));
+      for (const rb of ribbons) {
+        ctx.beginPath();
+        for (let x = 0; x <= W + step; x += step) {
+          const y = rb.yBase + Math.sin(x * rb.freq + tSec * rb.speed) * rb.amp + Math.cos(x * rb.freq * 1.7 - tSec * 0.3) * 14;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.lineTo(W + step, rb.yBase - rb.h);
+        ctx.lineTo(0, rb.yBase - rb.h);
+        ctx.closePath();
+
+        const g = ctx.createLinearGradient(0, rb.yBase + 35, 0, rb.yBase - rb.h);
+        g.addColorStop(0, "rgba(0,0,0,0)");
+        g.addColorStop(0.28, rb.c1);
+        g.addColorStop(1, rb.c2);
+        ctx.fillStyle = g;
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    _drawLantern(ctx, l, tSec) {
+      ctx.save();
+      ctx.translate(l.x, l.y);
+      ctx.scale(l.scale, l.scale);
+      ctx.globalAlpha = l.alpha;
+
+      const fl = 0.92 + 0.08 * Math.sin(tSec * 9 + l.phase);
+      const halo = ctx.createRadialGradient(0, 0, 4, 0, 0, 48 * fl);
+      halo.addColorStop(0, "rgba(255, 210, 150, 0.45)");
+      halo.addColorStop(0.5, "rgba(232, 121, 249, 0.18)");
+      halo.addColorStop(1, "rgba(168, 85, 247, 0)");
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(0, 0, 48, 0, Math.PI * 2);
+      ctx.fill();
+
+      const bodyGrad = ctx.createLinearGradient(0, -18, 0, 16);
+      bodyGrad.addColorStop(0, "#D946EF");
+      bodyGrad.addColorStop(0.45, "#F9A8D4");
+      bodyGrad.addColorStop(1, "#FFF1C4");
+      ctx.fillStyle = bodyGrad;
+      ctx.beginPath();
+      ctx.moveTo(-11, -16);
+      ctx.quadraticCurveTo(0, -21, 11, -16);
+      ctx.lineTo(13, 2);
+      ctx.lineTo(8, 16);
+      ctx.lineTo(-8, 16);
+      ctx.lineTo(-13, 2);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath();
+      ctx.ellipse(0, 14, 4.5, 2, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (l.wish) {
+        ctx.font = '12px "Songti SC", "Microsoft YaHei", serif';
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#FFF4FF";
+        ctx.fillText(l.wish, 0, 33);
+      }
+      ctx.restore();
+    }
+
+    _drawCastleHorizonAndLake(ctx, W, H, hy, tSec) {
+      const waterH = H - hy;
+
+      // 远山与梦幻童话双尖塔剪影
+      ctx.fillStyle = "#09031A";
+      ctx.beginPath();
+      ctx.moveTo(0, hy);
+      ctx.quadraticCurveTo(W * 0.15, hy - 28, W * 0.32, hy - 10);
+      ctx.quadraticCurveTo(W * 0.5, hy - 34, W * 0.68, hy - 12);
+      ctx.quadraticCurveTo(W * 0.85, hy - 26, W, hy - 8);
+      ctx.lineTo(W, hy + 2);
+      ctx.lineTo(0, hy + 2);
+      ctx.closePath();
+      ctx.fill();
+
+      // 梦幻童话城堡尖塔剪影（居中偏右一点，很有迪士尼烟花秀意境！）
+      const cx = W * 0.5;
+      ctx.fillStyle = "#0B0420";
+      // 主殿底座
+      ctx.fillRect(cx - 46, hy - 28, 92, 30);
+      // 三座高矮错落尖塔
+      const towers = [
+        { dx: -34, w: 14, h: 46, spire: 18 },
+        { dx: -9, w: 18, h: 64, spire: 28 },
+        { dx: 20, w: 14, h: 48, spire: 20 },
+      ];
+      for (const tw of towers) {
+        ctx.fillRect(cx + tw.dx, hy - tw.h, tw.w, tw.h);
+        ctx.beginPath();
+        ctx.moveTo(cx + tw.dx - 2, hy - tw.h);
+        ctx.lineTo(cx + tw.dx + tw.w / 2, hy - tw.h - tw.spire);
+        ctx.lineTo(cx + tw.dx + tw.w + 2, hy - tw.h);
+        ctx.closePath();
+        ctx.fill();
+      }
+      // 城堡暖光小窗
+      ctx.fillStyle = "#FFE4B5";
+      ctx.globalAlpha = 0.78;
+      [cx - 28, cx - 2, cx + 25, cx - 18, cx + 10].forEach((wx, idx) => {
+        ctx.fillRect(wx, hy - (idx < 3 ? 36 : 18), 3, 5);
+      });
+      ctx.globalAlpha = 1;
+
+      // 湖岸星点灯火
+      for (const cl of this.cityLights) {
+        ctx.globalAlpha = cl.a * (0.65 + 0.35 * Math.sin(tSec * 2.5 + cl.phase));
+        ctx.fillStyle = cl.color;
+        ctx.fillRect(cl.x, cl.y, cl.r * 1.5, cl.r * 1.5);
+      }
+      ctx.globalAlpha = 1;
+
+      // 紫镜夜湖
+      const waterGrad = ctx.createLinearGradient(0, hy, 0, H);
+      waterGrad.addColorStop(0, "#170736");
+      waterGrad.addColorStop(0.45, "#0B031F");
+      waterGrad.addColorStop(1, "#04010C");
+      ctx.fillStyle = waterGrad;
+      ctx.fillRect(0, hy, W, waterH);
+
+      // 湖面极光+烟花动态镜面倒影
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, hy, W, waterH);
+      ctx.clip();
+      ctx.translate(0, hy * 2);
+      ctx.scale(1, -0.48);
+      ctx.globalAlpha = 0.52;
+      ctx.globalCompositeOperation = "lighter";
+      ctx.drawImage(this.fxCanvas, 0, 0, W, H);
+      ctx.restore();
+
+      // 动态紫金波纹微光
+      ctx.strokeStyle = "rgba(232, 121, 249, 0.14)";
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 10; i++) {
+        const ry = hy + 6 + i * (waterH / 10);
+        const shift = Math.sin(tSec * 1.8 + i * 0.95) * 18;
+        ctx.beginPath();
+        ctx.moveTo(W * 0.05 + shift, ry);
+        ctx.lineTo(W * 0.95 + shift, ry);
+        ctx.stroke();
+      }
+    }
+  }
+
+  window.FireworksEngine = FireworksEngine;
+})();
+
+/**
+ * 2026 → 2027 紫晶跨年盛典 · 致大王的第 88 天 主交互控制
+ */
+(function () {
+  const cfg = window.NEW_YEAR_CONFIG;
+  const params = new URLSearchParams(window.location.search);
+
+  if (params.get("to")) {
+    cfg.partnerName = params.get("to");
+    cfg.opening.title = `致我最喜欢的${cfg.partnerName}`;
+  }
+  if (params.get("start")) {
+    const raw = params.get("start");
+    cfg.startDate = raw.includes("T") ? raw : `${raw}T00:00:00+08:00`;
+  }
+
+  const startMs = new Date(cfg.startDate).getTime();
+  const targetMs = new Date(cfg.targetNewYear).getTime();
+
+  const canvas = document.getElementById("skyCanvas");
+  const danmakuLayer = document.getElementById("danmakuLayer");
+  const openingScreen = document.getElementById("openingScreen");
+  const openSealBtn = document.getElementById("openSealBtn");
+  const topBar = document.getElementById("topBar");
+  const heroStage = document.getElementById("heroStage");
+  const bottomDock = document.getElementById("bottomDock");
+  const finaleBanner = document.getElementById("finaleBanner");
+  const finaleEyebrow = document.getElementById("finaleEyebrow");
+  const finaleCaption = document.getElementById("finaleCaption");
+
+  const loveDaysNum = document.getElementById("loveDaysNum");
+  const loveLiveClock = document.getElementById("loveLiveClock");
+  const cdHours = document.getElementById("cdHours");
+  const cdMins = document.getElementById("cdMins");
+  const cdSecs = document.getElementById("cdSecs");
+  const countdownGrid = document.getElementById("countdownGrid");
+  const newYearBanner = document.getElementById("newYearBanner");
+  const heroHeading = document.getElementById("heroHeading");
+  const heroWhisper = document.getElementById("heroWhisper");
+
+  const btnRehearse = document.getElementById("btnRehearse");
+  const btnZen = document.getElementById("btnZen");
+  const btnSound = document.getElementById("btnSound");
+  const soundIcon = document.getElementById("soundIcon");
+  const lovePill = document.getElementById("lovePill");
+  const toastEl = document.getElementById("toast");
+
+  const panels = {
+    timeline: document.getElementById("panelTimeline"),
+    lantern: document.getElementById("panelLantern"),
+  };
+  const dockBtns = Array.from(document.querySelectorAll(".dock-btn"));
+
+  const fw = new window.FireworksEngine(canvas, window.SoundEngine);
+
+  let opened = false;
+  let zenMode = false;
+  let showBusy = false;
+  let realMidnightTriggered = false;
+  let lanternCount = 0;
+  let quoteCursor = 0;
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  }
+
+  function spawnDanmaku(text) {
+    const el = document.createElement("div");
+    el.className = "danmaku-item";
+    el.textContent = text;
+    el.style.top = `${14 + Math.random() * 44}%`;
+    danmakuLayer.appendChild(el);
+    setTimeout(() => el.remove(), 10000);
+  }
+
+  // ---------- 填充配置 ----------
+  document.getElementById("openBadge").textContent = cfg.opening.badge;
+  document.getElementById("openTitle").textContent = cfg.opening.title;
+  document.getElementById("openSubtitle").textContent = cfg.opening.subtitle;
+  document.getElementById("openBtnLabel").textContent = cfg.opening.buttonText;
+  document.getElementById("heroPartnerTag").textContent = `致${cfg.partnerName}`;
+
+  // 88天星轨
+  const timelineList = document.getElementById("timelineList");
+  cfg.milestones.forEach((m) => {
+    const div = document.createElement("div");
+    div.className = `tl-item ${m.status}`;
+    div.innerHTML = `
+      <div class="tl-top">
+        <span class="tl-day">${m.day}</span>
+        <span class="tl-date">${m.date}</span>
+      </div>
+      <div class="tl-title">${m.title}</div>
+    `;
+    timelineList.appendChild(div);
+  });
+
+  // 预设心愿灯
+  const presetWrap = document.getElementById("presetWishes");
+  const wishInput = document.getElementById("wishInput");
+  cfg.presetWishes.forEach((w) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "wish-pill";
+    b.textContent = w;
+    b.addEventListener("click", () => {
+      wishInput.value = w;
+      handleReleaseLantern();
+    });
+    presetWrap.appendChild(b);
+  });
+
+  // ---------- 实时时间更新 ----------
+  function pad2(n) {
+    return String(Math.max(0, Math.floor(n))).padStart(2, "0");
+  }
+
+  function updateClocks() {
+    const now = Date.now();
+    const elapsed = Math.max(0, now - startMs);
+    const totalSecs = Math.floor(elapsed / 1000);
+    const days = Math.floor(totalSecs / 86400) + 1;
+    const hrs = Math.floor((totalSecs % 86400) / 3600);
+    const mins = Math.floor((totalSecs % 3600) / 60);
+    const secs = totalSecs % 60;
+    const totalHours = Math.floor(totalSecs / 3600);
+
+    loveDaysNum.textContent = days;
+    loveLiveClock.textContent = `${pad2(hrs)}:${pad2(mins)}:${pad2(secs)}`;
+    document.getElementById("statDays").textContent = days;
+    document.getElementById("statHours").textContent = totalHours.toLocaleString();
+
+    const to100 = Math.max(0, 100 - days);
+    const remainMs = targetMs - now;
+
+    if (remainMs <= 0) {
+      heroHeading.textContent = "已迈入崭新的 2027";
+      countdownGrid.classList.add("hidden");
+      newYearBanner.classList.remove("hidden");
+      heroWhisper.innerHTML = `和大王在一起第 <strong>${days}</strong> 天 &middot; 愿 2027 皆是星河万里`;
+      if (opened && !realMidnightTriggered && !showBusy && Math.abs(remainMs) < 15000) {
+        realMidnightTriggered = true;
+        triggerFinaleShow(false);
+      }
+    } else {
+      const remSec = Math.ceil(remainMs / 1000);
+      cdHours.textContent = pad2(Math.floor(remSec / 3600));
+      cdMins.textContent = pad2(Math.floor((remSec % 3600) / 60));
+      cdSecs.textContent = pad2(remSec % 60);
+      heroWhisper.innerHTML =
+        to100 > 0
+          ? `相恋第 <strong>${days}</strong> 天（∞∞） &middot; 距第 100 天还有 <strong>${to100}</strong> 天`
+          : `和大王相伴第 <strong>${days}</strong> 天 &middot; 88 → ∞ 浪漫永续`;
+
+      if (opened && !realMidnightTriggered && !showBusy && remSec === 10) {
+        realMidnightTriggered = true;
+        triggerFinaleShow(false);
+      }
+    }
+  }
+  updateClocks();
+  setInterval(updateClocks, 1000);
+
+  // ---------- 开场启封：立刻炸裂排炮 + 紫蝶 + 「第88天」 ----------
+  openSealBtn.addEventListener("click", () => {
+    if (opened) return;
+    opened = true;
+
+    window.SoundEngine.init();
+    window.SoundEngine.playChime("open");
+    window.SoundEngine.startBGM();
+
+    openingScreen.classList.add("fade-out");
+    setTimeout(() => openingScreen.classList.add("hidden"), 850);
+
+    topBar.classList.remove("hidden");
+    heroStage.classList.remove("hidden");
+    bottomDock.classList.remove("hidden");
+
+    // 启封瞬间：3D紫心脉冲 + 7枚排炮 + 流星雨开场 + 「第88天」
+    fw.setAutoShow(true, false);
+    fw.pulseCrystalHeart();
+    fw.launchFanSalvo();
+    fw.startMeteorShower(4.5);
+    setTimeout(() => fw.burstWordNow("第88天", window.innerWidth * 0.5, window.innerHeight * 0.25), 950);
+    setTimeout(() => spawnDanmaku(`✨ ${cfg.partnerName}，2027 跨年快乐 · 相恋第 88 天 ✨`), 1200);
+  });
+
+  // ---------- 导航与弹层 ----------
+  function closeAllPanels() {
+    Object.values(panels).forEach((p) => p.classList.add("hidden"));
+    dockBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === "sky"));
+    if (!zenMode && !showBusy) heroStage.classList.remove("zen-hide");
+  }
+
+  function openTab(tab) {
+    if (tab === "sky") {
+      closeAllPanels();
+      return;
+    }
+    if (tab === "storm") {
+      triggerStormShow();
+      return;
+    }
+    if (tab === "meteor") {
+      triggerMeteorWishRain();
+      return;
+    }
+    Object.entries(panels).forEach(([k, el]) => el.classList.toggle("hidden", k !== tab));
+    dockBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+    heroStage.classList.add("zen-hide");
+    window.SoundEngine.playChime("slip");
+  }
+
+  function triggerMeteorWishRain() {
+    closeAllPanels();
+    heroStage.classList.add("zen-hide");
+    fw.startMeteorShower(9);
+    fw.pulseCrystalHeart();
+    spawnDanmaku(`🌠 漫天流星许愿雨来啦 · 快许下 2027 的愿望吧，${cfg.partnerName} ✨`);
+    setTimeout(() => spawnDanmaku("💎 愿流星听见大王的每一个心愿 ♥"), 2400);
+    setTimeout(() => spawnDanmaku("∞ 相恋第 88 天 · 2027 岁岁欢喜 ∞"), 5200);
+    showToast("🌠 漫天紫晶流星许愿雨已开启！");
+    setTimeout(() => {
+      if (!zenMode && !showBusy) heroStage.classList.remove("zen-hide");
+    }, 6200);
+  }
+
+  dockBtns.forEach((b) => b.addEventListener("click", () => openTab(b.dataset.tab)));
+  lovePill.addEventListener("click", () => openTab("timeline"));
+  document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", closeAllPanels));
+  Object.values(panels).forEach((p) => p.addEventListener("click", (e) => { if (e.target === p) closeAllPanels(); }));
+
+  // ---------- 烟花特效快捷切换并立刻试放 ----------
+  const fxPills = Array.from(document.querySelectorAll(".fx-pill"));
+  fxPills.forEach((p) => {
+    p.addEventListener("click", () => {
+      const mode = p.dataset.mode;
+      if (mode === "heart3d") {
+        fw.pulseCrystalHeart();
+        spawnDanmaku(`💎 3D 紫水晶爱心为${cfg.partnerName}跳动 ♥`);
+        showToast("💎 已触发 3D 紫水晶爱心心跳脉冲！");
+        return;
+      }
+      if (mode === "meteor") {
+        triggerMeteorWishRain();
+        return;
+      }
+      fxPills.forEach((x) => x.classList.remove("active"));
+      p.classList.add("active");
+      fw.setMode(mode === "salvo" ? "auto" : mode);
+      if (mode === "salvo") {
+        fw.launchFanSalvo();
+        showToast("🎆 7 枚紫晶扇形排炮已升空！");
+      } else {
+        fw.launch(window.innerWidth * 0.5, window.innerHeight * 0.27, mode === "auto" ? "butterfly" : mode);
+      }
+    });
+  });
+
+  // ---------- 一键 10 秒烟花风暴 ----------
+  function triggerStormShow() {
+    if (showBusy) {
+      fw.launchFanSalvo();
+      return;
+    }
+    showBusy = true;
+    closeAllPanels();
+    heroStage.classList.add("zen-hide");
+    finaleBanner.classList.remove("hidden");
+    finaleEyebrow.textContent = "AMETHYST FIREWORK STORM · 紫晶狂欢";
+    finaleCaption.textContent = `满屏紫蝶与星海烟花 · 专属${cfg.partnerName}时刻`;
+    fw.setAutoShow(false, false);
+
+    spawnDanmaku(`💜 专属${cfg.partnerName}的紫晶烟花风暴来啦！`);
+    setTimeout(() => spawnDanmaku("🦋 愿 2027 岁岁年年，万事胜意 ✨"), 2800);
+    setTimeout(() => spawnDanmaku("∞ 相恋第 88 天 · 浪漫永不落幕 ∞"), 5600);
+
+    fw.startFireworkStorm(() => {
+      showBusy = false;
+      fw.setAutoShow(true, false);
+      finaleBanner.classList.add("hidden");
+      if (!zenMode) heroStage.classList.remove("zen-hide");
+    });
+  }
+
+  // ---------- 彩排 / 正式 零点 10 秒倒数大秀 ----------
+  function triggerFinaleShow(isRehearsal = true) {
+    if (showBusy) {
+      showToast("盛典正在精彩上演中 ✦");
+      return;
+    }
+    showBusy = true;
+    closeAllPanels();
+    heroStage.classList.add("zen-hide");
+    finaleBanner.classList.remove("hidden");
+    btnRehearse.classList.add("active");
+    fw.setAutoShow(false, false);
+
+    finaleEyebrow.textContent = isRehearsal ? "MIDNIGHT PREVIEW · 零点彩排" : "2026 → 2027 · 跨年盛典";
+    finaleCaption.textContent = `十秒后，和${cfg.partnerName}跨入 2027`;
+
+    fw.startMidnightFinale(
+      (n) => {
+        if (n > 0) {
+          finaleCaption.textContent = `倒数 ${n} 秒 · 一起迎接 2027`;
+        } else {
+          finaleEyebrow.textContent = "HAPPY NEW YEAR 2027 · DAY 88 → 89";
+          finaleCaption.textContent = `2027 新年快乐，${cfg.partnerName}万岁 ✦`;
+          spawnDanmaku(`🎆 2027 新年快乐！${cfg.partnerName}万岁！`);
+        }
+      },
+      () => {
+        showBusy = false;
+        btnRehearse.classList.remove("active");
+        fw.setAutoShow(true, false);
+        setTimeout(() => {
+          finaleBanner.classList.add("hidden");
+          if (!zenMode) heroStage.classList.remove("zen-hide");
+        }, 2500);
+      }
+    );
+  }
+
+  btnRehearse.addEventListener("click", () => triggerFinaleShow(true));
+
+  // ---------- 纯赏模式 & 声音开关 ----------
+  btnZen.addEventListener("click", () => {
+    closeAllPanels();
+    zenMode = !zenMode;
+    btnZen.classList.toggle("active", zenMode);
+    heroStage.classList.toggle("zen-hide", zenMode);
+    showToast(zenMode ? "纯赏录屏模式 · 划屏挥洒星尘" : "已恢复倒计时界面");
+  });
+
+  btnSound.addEventListener("click", () => {
+    const on = window.SoundEngine.toggle();
+    btnSound.classList.toggle("active", on);
+    soundIcon.textContent = on ? "♪" : "×";
+    showToast(on ? "已开启星夜配乐与烟花声效" : "已静音");
+  });
+
+  // ---------- 放飞星愿灯 + 烟花写字 ----------
+  function handleReleaseLantern() {
+    const val = wishInput.value.trim() || cfg.presetWishes[lanternCount % cfg.presetWishes.length];
+    lanternCount += 3;
+    document.getElementById("lanternCount").textContent = lanternCount;
+    window.SoundEngine.playChime("lantern");
+    closeAllPanels();
+    heroStage.classList.add("zen-hide");
+    fw.releaseLantern(val, true);
+    spawnDanmaku(`🏮 大王的心愿灯「${val}」已升空 ✨`);
+    showToast(`心愿「${val}」正在夜空绽放 ✦`);
+    wishInput.value = "";
+    setTimeout(() => {
+      if (!zenMode && !showBusy) heroStage.classList.remove("zen-hide");
+    }, 4200);
+  }
+
+  document.getElementById("btnReleaseLantern").addEventListener("click", handleReleaseLantern);
+  wishInput.addEventListener("keydown", (e) => { if (e.key === "Enter") handleReleaseLantern(); });
+
+  // ---------- 88天星轨：放一颗星语烟花上天 ----------
+  document.getElementById("btnSkyQuote").addEventListener("click", () => {
+    const q = cfg.skyQuotes[quoteCursor % cfg.skyQuotes.length];
+    quoteCursor++;
+    window.SoundEngine.playChime("open");
+    closeAllPanels();
+    heroStage.classList.add("zen-hide");
+    spawnDanmaku(q);
+    fw.launch(window.innerWidth * 0.3, window.innerHeight * 0.28, "butterfly");
+    fw.launch(window.innerWidth * 0.7, window.innerHeight * 0.28, "heart");
+    setTimeout(() => fw.burstWordNow("第88天 ♥", window.innerWidth * 0.5, window.innerHeight * 0.26), 450);
+    setTimeout(() => {
+      if (!zenMode && !showBusy) heroStage.classList.remove("zen-hide");
+    }, 3600);
+  });
+
+  // ---------- 点击放烟花 / 双击紫蝶+爱心 / 滑动仙女棒魔法星尘 ----------
+  let lastTapTime = 0;
+  let dragging = false;
+  let dragDist = 0;
+  let lastX = 0;
+  let lastY = 0;
+
+  canvas.addEventListener("pointerdown", (e) => {
+    if (!opened) return;
+    dragging = true;
+    dragDist = 0;
+    lastX = e.clientX;
+    lastY = e.clientY;
+
+    const now = performance.now();
+    const isDouble = now - lastTapTime < 280;
+    lastTapTime = now;
+
+    if (fw.hitTestCrystalHeart(e.clientX, e.clientY)) {
+      fw.pulseCrystalHeart();
+      showToast("💎 紫水晶爱心回应了大王 ♥");
+    } else if (isDouble) {
+      fw.launch(e.clientX - 45, e.clientY, "butterfly");
+      fw.launch(e.clientX + 45, e.clientY, "heart");
+    } else {
+      fw.launch(e.clientX, e.clientY);
+    }
+  });
+
+  canvas.addEventListener("pointermove", (e) => {
+    if (!opened || !dragging) return;
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    const d = Math.hypot(dx, dy);
+    if (d < 4) return;
+    dragDist += d;
+    lastX = e.clientX;
+    lastY = e.clientY;
+
+    const pop = dragDist > 110;
+    if (pop) dragDist = 0;
+    fw.addWandTrail(e.clientX, e.clientY, pop);
+  });
+
+  window.addEventListener("pointerup", () => { dragging = false; });
+  window.addEventListener("pointercancel", () => { dragging = false; });
+  window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAllPanels(); });
+})();
+
+
+document.addEventListener("WeixinJSBridgeReady", function () {
+  if (window.SoundEngine && window.SoundEngine.ctx && window.SoundEngine.ctx.state === "suspended") {
+    window.SoundEngine.ctx.resume().catch(function(){});
+  }
+}, false);
+
+  </script>
+</body>
+</html>
