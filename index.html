@@ -89,15 +89,15 @@ html, body {
 .danmaku-item {
   position: absolute;
   white-space: nowrap;
-  padding: 6px 16px;
-  border-radius: 999px;
-  font-size: 13.5px;
+  padding: 2px 6px;
+  font-size: 12.5px;
   letter-spacing: 0.08em;
-  color: #fff6ff;
-  background: linear-gradient(135deg, rgba(168, 85, 247, 0.34), rgba(255, 119, 200, 0.26));
-  border: 1px solid rgba(232, 121, 249, 0.5);
-  box-shadow: 0 0 22px rgba(192, 132, 252, 0.42);
-  backdrop-filter: blur(8px);
+  color: rgba(255, 245, 255, 0.84);
+  background: transparent;
+  border: none;
+  text-shadow:
+    0 1px 10px rgba(10, 3, 28, 0.92),
+    0 0 14px rgba(232, 121, 249, 0.65);
   animation: flyAcross 9.5s linear forwards;
 }
 
@@ -430,36 +430,36 @@ html, body {
   color: var(--champagne);
 }
 
-/* ==================== 零点 / 风暴横幅 ==================== */
+/* ==================== 零点极简无遮挡字幕（移至底部 Dock 上方，不挡上方夜空与烟花） ==================== */
 .finale-banner {
   position: fixed;
-  top: 66px;
+  bottom: max(84px, calc(74px + env(safe-area-inset-bottom)));
   left: 50%;
   transform: translateX(-50%);
   z-index: 18;
   text-align: center;
   pointer-events: none;
-  padding: 10px 26px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, rgba(46, 16, 101, 0.68), rgba(112, 26, 117, 0.56));
-  border: 1px solid rgba(240, 171, 252, 0.55);
-  box-shadow: 0 0 36px rgba(192, 132, 252, 0.45);
-  backdrop-filter: blur(12px);
+  padding: 4px 14px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
   white-space: nowrap;
 }
 
 .finale-eyebrow {
-  font-size: 10px;
-  letter-spacing: 0.28em;
-  color: var(--champagne);
+  font-size: 9.5px;
+  letter-spacing: 0.26em;
+  color: rgba(255, 228, 181, 0.85);
+  text-shadow: 0 1px 10px rgba(8, 2, 22, 0.95);
 }
 
 .finale-caption {
-  margin-top: 3px;
+  margin-top: 2px;
   font-family: var(--font-serif);
-  font-size: 15.5px;
+  font-size: 14.5px;
   letter-spacing: 0.12em;
-  color: #ffffff;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 12px rgba(8, 2, 22, 0.95), 0 0 16px rgba(232, 121, 249, 0.55);
 }
 
 /* ==================== 中央全息紫晶倒计时（为上方 3D 紫水晶爱心留出绝美悬空舞台） ==================== */
@@ -2665,37 +2665,36 @@ window.NEW_YEAR_CONFIG = {
       addCurve([-0.74, -1.03], [-0.56, -0.98], [-0.39, -0.72], 10, "#FFFFFF", 2.4);
       addCurve([-0.75, -0.55], [-0.74, -0.86], [-0.53, -0.70], 7, "#FFB6DF", 1.8);
 
-      // 3. 右猫耳（略带圆弧，被标志大蝴蝶结轻柔覆盖）
-      addCurve([0.39, -0.72], [0.56, -0.98], [0.74, -1.03], 9, "#FFFFFF", 2.3);
-      addCurve([0.74, -1.03], [0.94, -0.96], [0.85, -0.43], 9, "#FFFFFF", 2.3);
+      // 3. 右猫耳（略带圆弧，跳过被标志粉红蝴蝶结覆盖的区域，避免白光把粉蝴蝶结洗白）
+      addCurve([0.39, -0.72], [0.54, -0.96], [0.74, -1.03], 5, "#FFFFFF", 2.1);
+      addCurve([0.74, -1.03], [0.91, -0.92], [0.87, -0.46], 5, "#FFFFFF", 2.1);
 
-      // 4. 经典 Hello Kitty 霓虹玫粉大蝴蝶结（位于右耳斜角处，超亮高饱和）
+      // 4. 经典 Hello Kitty 霓虹玫粉大蝴蝶结（独立保真显色，不泛白！）
       const bx = 0.56, by = -0.66, tilt = 0.46;
       const ct = Math.cos(tilt), st = Math.sin(tilt);
       const rotBow = (lx, ly) => [bx + lx * ct - ly * st, by + lx * st + ly * ct];
 
-      // 蝴蝶结左右两片饱满花瓣（外圈 + 内层高光）
+      // 蝴蝶结左右两片饱满花瓣（外圈亮玫红 + 内层樱桃粉）
       [-1, 1].forEach((side) => {
         for (let i = 0; i < 18; i++) {
           const a = (Math.PI * 2 * i) / 18;
           const lx = side * 0.25 + Math.cos(a) * 0.22;
           const ly = Math.sin(a) * 0.165;
           const [wx, wy] = rotBow(lx, ly);
-          addPt(wx, wy, i % 3 === 0 ? "#FF2E97" : "#FF5DC2", 2.7, i % 6 === 0);
+          addPt(wx, wy, i % 2 === 0 ? "#FF2E97" : "#FF5DC2", 2.8, false);
         }
-        // 花瓣内部小酒窝折痕点
         for (let i = 0; i < 6; i++) {
           const a = (Math.PI * 2 * i) / 6;
           const [wx, wy] = rotBow(side * 0.23 + Math.cos(a) * 0.08, Math.sin(a) * 0.055);
-          addPt(wx, wy, "#FFD1EE", 2.0);
+          addPt(wx, wy, "#FF8CD4", 2.1, false);
         }
       });
       // 蝴蝶结正中心圆结
       for (let i = 0; i < 12; i++) {
         const a = (Math.PI * 2 * i) / 12;
-        addPt(bx + Math.cos(a) * 0.11, by + Math.sin(a) * 0.11, "#FF1E8E", 2.8, i % 4 === 0);
+        addPt(bx + Math.cos(a) * 0.11, by + Math.sin(a) * 0.11, "#FF1E8E", 2.9, false);
       }
-      addPt(bx, by, "#FFF0FA", 3.1, true);
+      addPt(bx, by, "#FF75C3", 3.1, false);
 
       // 5. 亮晶晶蓝宝石双眼（在深紫夜空中星光闪耀且极具辨识度）
       [-0.42, 0.42].forEach((ex) => {
@@ -3198,33 +3197,47 @@ window.NEW_YEAR_CONFIG = {
       }
       fx.globalAlpha = 1;
 
-      // 渲染璀璨 Hello Kitty 星尘烟花
-      for (const sp of this.shapeSparks) {
-        const fadeOut = sp.age > sp.life - 0.85 ? (sp.life - sp.age) / 0.85 : 1;
-        const fadeIn = Math.min(1, sp.age * 5);
-        const tw = 0.76 + 0.24 * Math.sin(tSec * 12 + sp.phase);
-        const a = Math.max(0, fadeIn * fadeOut * tw);
-        fx.globalAlpha = a;
-        fx.fillStyle = sp.color;
-        fx.beginPath();
-        fx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
-        fx.fill();
-        if (sp.sparkle && a > 0.55) {
-          fx.strokeStyle = "#FFFFFF";
-          fx.lineWidth = 0.85;
-          const arm = sp.size * 2.8;
-          fx.beginPath();
-          fx.moveTo(sp.x - arm, sp.y); fx.lineTo(sp.x + arm, sp.y);
-          fx.moveTo(sp.x, sp.y - arm); fx.lineTo(sp.x, sp.y + arm);
-          fx.stroke();
-        }
-      }
-      fx.globalAlpha = 1;
-
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
       ctx.drawImage(this.fxCanvas, 0, 0, W, H);
       ctx.restore();
+
+      // 独立色彩保真渲染 Hello Kitty 星尘烟花（粉红蝴蝶结与暖金小鼻清透鲜艳不泛白）
+      if (this.shapeSparks.length) {
+        ctx.save();
+        for (const sp of this.shapeSparks) {
+          const fadeOut = sp.age > sp.life - 0.85 ? (sp.life - sp.age) / 0.85 : 1;
+          const fadeIn = Math.min(1, sp.age * 5);
+          const tw = 0.78 + 0.22 * Math.sin(tSec * 12 + sp.phase);
+          const a = Math.max(0, fadeIn * fadeOut * tw);
+          if (a <= 0.02) continue;
+
+          // 外圈微弱柔光晕
+          ctx.globalAlpha = a * 0.32;
+          ctx.fillStyle = sp.color;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.size * 2.1, 0, Math.PI * 2);
+          ctx.fill();
+
+          // 清晰核心星点
+          ctx.globalAlpha = a;
+          ctx.fillStyle = sp.color;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (sp.sparkle && a > 0.58) {
+            ctx.strokeStyle = "#FFFFFF";
+            ctx.lineWidth = 0.8;
+            const arm = sp.size * 2.5;
+            ctx.beginPath();
+            ctx.moveTo(sp.x - arm, sp.y); ctx.lineTo(sp.x + arm, sp.y);
+            ctx.moveTo(sp.x, sp.y - arm); ctx.lineTo(sp.x, sp.y + arm);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
 
       // ---------- 7. 孔明灯 + 发光精灵紫蝶 + 电影光斑 + 紫樱花瓣 + 萤火虫 + 触控涟漪 ----------
       for (const l of this.lanterns) this._drawLantern(ctx, l, tSec);
@@ -4015,7 +4028,8 @@ window.NEW_YEAR_CONFIG = {
     const el = document.createElement("div");
     el.className = "danmaku-item";
     el.textContent = text;
-    el.style.top = `${14 + Math.random() * 44}%`;
+    // 固定飘过城堡上方空白夜空带（60% ~ 68%），绝不遮挡上方烟花与 Kitty
+    el.style.top = `${60 + Math.random() * 8}%`;
     danmakuLayer.appendChild(el);
     setTimeout(() => el.remove(), 10000);
   }
@@ -4224,7 +4238,7 @@ window.NEW_YEAR_CONFIG = {
     });
   });
 
-  // ---------- 一键 10 秒烟花风暴 ----------
+  // ---------- 一键 10 秒烟花风暴（全程 0 横幅 0 弹幕，彻底无遮挡纯赏！） ----------
   function triggerStormShow() {
     if (showBusy) {
       fw.launchFanSalvo();
@@ -4233,19 +4247,13 @@ window.NEW_YEAR_CONFIG = {
     showBusy = true;
     closeAllPanels();
     heroStage.classList.add("zen-hide");
-    finaleBanner.classList.remove("hidden");
-    finaleEyebrow.textContent = "AMETHYST FIREWORK STORM · 紫晶狂欢";
-    finaleCaption.textContent = `满屏紫蝶与星海烟花 · 专属${cfg.partnerName}时刻`;
+    finaleBanner.classList.add("hidden");
+    danmakuLayer.innerHTML = "";
     fw.setAutoShow(false, false);
-
-    spawnDanmaku(`💜 专属${cfg.partnerName}的紫晶烟花风暴来啦！`);
-    setTimeout(() => spawnDanmaku("🦋 愿 2027 岁岁年年，万事胜意 ✨"), 2800);
-    setTimeout(() => spawnDanmaku("∞ 相恋第 88 天 · 浪漫永不落幕 ∞"), 5600);
 
     fw.startFireworkStorm(() => {
       showBusy = false;
       fw.setAutoShow(true, false);
-      finaleBanner.classList.add("hidden");
       if (!zenMode) heroStage.classList.remove("zen-hide");
     });
   }
