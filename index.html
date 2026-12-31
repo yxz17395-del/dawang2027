@@ -4016,6 +4016,25 @@ window.NEW_YEAR_CONFIG = {
   let lanternCount = 0;
   let quoteCursor = 0;
   let toastTimer = null;
+  let peekTimer = null;
+
+  function enterPeekSky(durationMs = 4800) {
+    clearTimeout(peekTimer);
+    heroStage.classList.add("zen-hide");
+    toastEl.classList.remove("show");
+    danmakuLayer.innerHTML = "";
+    peekTimer = setTimeout(() => {
+      peekTimer = null;
+      if (!zenMode && !showBusy && Object.values(panels).every((p) => p.classList.contains("hidden"))) {
+        heroStage.classList.remove("zen-hide");
+      }
+    }, durationMs);
+  }
+
+  function cancelPeekSky() {
+    clearTimeout(peekTimer);
+    peekTimer = null;
+  }
 
   function showToast(msg) {
     toastEl.textContent = msg;
@@ -4165,7 +4184,13 @@ window.NEW_YEAR_CONFIG = {
 
   function openTab(tab) {
     if (tab === "sky") {
+      cancelPeekSky();
+      if (zenMode) {
+        zenMode = false;
+        btnZen.classList.remove("active");
+      }
       closeAllPanels();
+      if (!showBusy) heroStage.classList.remove("zen-hide");
       return;
     }
     if (tab === "storm") {
@@ -4176,6 +4201,7 @@ window.NEW_YEAR_CONFIG = {
       triggerMeteorWishRain();
       return;
     }
+    cancelPeekSky();
     Object.entries(panels).forEach(([k, el]) => el.classList.toggle("hidden", k !== tab));
     dockBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
     heroStage.classList.add("zen-hide");
@@ -4184,16 +4210,9 @@ window.NEW_YEAR_CONFIG = {
 
   function triggerMeteorWishRain() {
     closeAllPanels();
-    heroStage.classList.add("zen-hide");
+    enterPeekSky(6500);
     fw.startMeteorShower(9);
     fw.pulseCrystalHeart();
-    spawnDanmaku(`🌠 漫天流星许愿雨来啦 · 快许下 2027 的愿望吧，${cfg.partnerName} ✨`);
-    setTimeout(() => spawnDanmaku("💎 愿流星听见大王的每一个心愿 ♥"), 2400);
-    setTimeout(() => spawnDanmaku("∞ 相恋第 88 天 · 2027 岁岁欢喜 ∞"), 5200);
-    showToast("🌠 漫天紫晶流星许愿雨已开启！");
-    setTimeout(() => {
-      if (!zenMode && !showBusy) heroStage.classList.remove("zen-hide");
-    }, 6200);
   }
 
   dockBtns.forEach((b) => b.addEventListener("click", () => openTab(b.dataset.tab)));
@@ -4201,15 +4220,14 @@ window.NEW_YEAR_CONFIG = {
   document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", closeAllPanels));
   Object.values(panels).forEach((p) => p.addEventListener("click", (e) => { if (e.target === p) closeAllPanels(); }));
 
-  // ---------- 烟花特效快捷切换并立刻试放 ----------
+  // ---------- 烟花特效快捷切换：点击即自动清屏观看 + 立即试放 ----------
   const fxPills = Array.from(document.querySelectorAll(".fx-pill"));
   fxPills.forEach((p) => {
     p.addEventListener("click", () => {
       const mode = p.dataset.mode;
       if (mode === "heart3d") {
+        enterPeekSky(4600);
         fw.pulseCrystalHeart();
-        spawnDanmaku(`💎 3D 紫水晶爱心为${cfg.partnerName}跳动 ♥`);
-        showToast("💎 已触发 3D 紫水晶爱心心跳脉冲！");
         return;
       }
       if (mode === "meteor") {
@@ -4217,21 +4235,18 @@ window.NEW_YEAR_CONFIG = {
         return;
       }
       if (mode === "sakura") {
+        enterPeekSky(6200);
         fw.triggerSakuraStorm(8.5);
-        spawnDanmaku(`🌸 漫天发光紫樱与紫蝶 · 献给${cfg.partnerName} ✨`);
-        showToast("🌸 漫天发光紫樱花瓣雨已飘落！");
         return;
       }
       fxPills.forEach((x) => x.classList.remove("active"));
       p.classList.add("active");
       fw.setMode(mode === "salvo" ? "auto" : mode);
+      enterPeekSky(mode === "salvo" ? 5600 : 4800);
       if (mode === "salvo") {
         fw.launchFanSalvo();
-        showToast("🎆 7 枚紫晶扇形排炮（含 Kitty）已升空！");
       } else if (mode === "kitty") {
-        fw.launch(window.innerWidth * 0.5, window.innerHeight * 0.26, "kitty");
-        spawnDanmaku(`🎀 专属${cfg.partnerName}的紫晶 Hello Kitty 烟花绽放啦 ✨`);
-        showToast("🎀 专属 Hello Kitty 璀璨烟花已升空！");
+        fw.launch(window.innerWidth * 0.5, window.innerHeight * 0.27, "kitty");
       } else {
         fw.launch(window.innerWidth * 0.5, window.innerHeight * 0.27, mode === "auto" ? "kitty" : mode);
       }
@@ -4245,6 +4260,7 @@ window.NEW_YEAR_CONFIG = {
       return;
     }
     showBusy = true;
+    cancelPeekSky();
     closeAllPanels();
     heroStage.classList.add("zen-hide");
     finaleBanner.classList.add("hidden");
@@ -4368,10 +4384,14 @@ window.NEW_YEAR_CONFIG = {
     const isDouble = now - lastTapTime < 280;
     lastTapTime = now;
 
+    // 清屏观看期间继续点击放烟花时自动顺延清屏，不打断欣赏
+    if (peekTimer) {
+      enterPeekSky(3800);
+    }
+
     fw.spawnTouchRipple(e.clientX, e.clientY);
     if (fw.hitTestCrystalHeart(e.clientX, e.clientY)) {
       fw.pulseCrystalHeart();
-      showToast("💎 紫水晶爱心回应了大王 ♥");
     } else if (isDouble) {
       fw.launch(e.clientX - 48, e.clientY, "kitty");
       fw.launch(e.clientX + 48, e.clientY, "heart");
